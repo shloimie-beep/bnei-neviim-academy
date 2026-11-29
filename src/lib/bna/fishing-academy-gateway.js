@@ -125,8 +125,15 @@ function createFishingAcademyGateway({ enabled = () => false, origin = PUBLIC_OR
           try { destination = new URL(response.headers.location, target); } catch { response.destroy(); return deny(res, 502); }
           const old = legacy.exec(destination.pathname);
           const seminarDestination = /^\/en\/florida\/seminar\/?$/.test(destination.pathname);
-          if (destination.origin !== target.origin || (!old && !seminarDestination)) { response.destroy(); return deny(res, 502); }
-          outgoing.Location = (seminarDestination ? '/fish' : publicPath(old[1], old[2] || '')) + destination.search;
+          const application = /^\/(en|he)\/florida\/apply$/.exec(route.path);
+          const parentPortal = application && target.origin + '/' + application[1] + '/trips';
+          if ([301, 302, 303, 307, 308].includes(response.statusCode) && destination.href === parentPortal) {
+            // Switch origins for sign-in. The gateway never proxies household pages or their cookies.
+            outgoing.Location = parentPortal;
+          } else {
+            if (destination.origin !== target.origin || (!old && !seminarDestination)) { response.destroy(); return deny(res, 502); }
+            outgoing.Location = (seminarDestination ? '/fish' : publicPath(old[1], old[2] || '')) + destination.search;
+          }
         }
         res.writeHead(response.statusCode || 502, outgoing); response.pipe(res);
         response.on('error', () => res.destroy());

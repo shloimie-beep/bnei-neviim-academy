@@ -11,6 +11,11 @@ before(async () => {
   backend = http.createServer((req, res) => {
     const chunks = []; req.on('data', chunk => chunks.push(chunk)); req.on('end', () => {
       observed.push({ path: req.url, method: req.method, headers: req.headers, body: Buffer.concat(chunks).toString() });
+      const testDestination = new URL(req.url, upstream).searchParams.get('portal-fixture');
+      if (testDestination) {
+        res.writeHead(307, { Location: testDestination, 'Set-Cookie': 'fixture=local' });
+        return res.end();
+      }
       if (req.url.includes('redirect-test')) { res.writeHead(302, { Location: 'https://not-the-academy.invalid/private' }); return res.end(); }
       if (req.url.includes('seminar-redirect')) { res.writeHead(308, { Location: '/en/florida/seminar' }); return res.end(); }
       const cookies=replyCookies??(req.url==='/api/public/group-applications?program=sunday_fishing_academy'&&req.method==='GET'&&!req.headers.cookie?safeCookie:'private=never-forward');
@@ -25,6 +30,31 @@ before(async () => {
 let handler;
 after(async () => { await Promise.all([new Promise(resolve => front.close(resolve)), new Promise(resolve => backend.close(resolve))]); });
 const request = (path, options = {}) => fetch(origin + path, { ...options, redirect: 'manual' });
+
+test('retained apply links hand the browser to the matching parent portal', async () => {
+  for (const [path, locale] of [['/fishing-academy/apply', 'en'], ['/he/fishing-academy/apply', 'he']]) {
+    const portal = upstream + '/' + locale + '/trips';
+    const result = await request(path + '?portal-fixture=' + encodeURIComponent(portal));
+    assert.equal(result.status, 307);
+    assert.equal(result.headers.get('location'), portal);
+    assert.equal(result.headers.get('set-cookie'), null);
+  }
+});
+
+test('the portal handoff is limited to the exact apply route, origin, locale and destination', async () => {
+  for (const [path, destination] of [
+    ['/fishing-academy', '/en/trips'],
+    ['/fishing-academy/apply', '/he/trips'],
+    ['/he/fishing-academy/apply', '/he/trips/owner'],
+    ['/fishing-academy/apply', '/en/trips?next=x'],
+    ['/fishing-academy/apply', '/en/trips#private'],
+    ['/fishing-academy/apply', 'https://other.example/en/trips'],
+  ]) {
+    const result = await request(path + '?portal-fixture=' + encodeURIComponent(destination));
+    assert.equal(result.status, 502);
+    assert.equal(result.headers.get('location'), null);
+  }
+});
 
 for (const locale of ['en', 'he']) for (const suffix of ['', '/apply', '/pricing', '/confirm-interest', '/stages/foundation', '/stages/independent', '/stages/advanced', '/stages/leadership']) {
   const path = (locale === 'he' ? '/he/fishing-academy' : '/fishing-academy') + suffix;
