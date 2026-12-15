@@ -1,0 +1,84 @@
+{
+  "raw_id": "RAW-20261215-601",
+  "classification": [
+    "SOURCE_OF_TRUTH_UPDATE",
+    "PRODUCT_QUALITY",
+    "SUPER_RAMBLE",
+    "CRM_PIPELINE",
+    "COMMUNITY_CLASSROOM",
+    "UI_VISUAL_AUDIT",
+    "SECURITY_PRIVACY"
+  ],
+  "confidence": 0.98,
+  "reasons": [
+    "Operator explicitly identified existing BNA multiworkspace CRM as the product and Toras Emes as the school.",
+    "Latest correction removes fishing-program interpretation."
+  ],
+  "workspace": "platform_control",
+  "project": "toras-emes-school-adoption",
+  "view_classes": [
+    "PLATFORM_OWNER",
+    "SCHOOL_ADMIN",
+    "CLASS_TEACHER",
+    "CLASSROOM_DISPLAY",
+    "LINKED_FAMILY",
+    "SCOPED_PROGRAM_PROVIDER"
+  ],
+  "product_quality_compiler_required": true,
+  "packet_splitter_required": true,
+  "current_state_visual_audit_required": true,
+  "implementation_requires_definition_of_ready": true,
+  "next_packet": "00-control-tower and 01-current-state-visual-audit reconciliation",
+  "dag": [
+    {
+      "id": "00-control-tower",
+      "depends_on": [],
+      "scope": "Refresh current source, local ownership and shared run; reconcile this dependent packet with historical completed work."
+    },
+    {
+      "id": "01-current-state-visual-audit",
+      "depends_on": [
+        "00-control-tower"
+      ],
+      "scope": "Inspect real BNA CRM/workspace and Toras class surfaces; compare historical previews; validate first-slice quality specification."
+    },
+    {
+      "id": "02-school-scope-crm",
+      "depends_on": [
+        "01-current-state-visual-audit"
+      ],
+      "scope": "Registered Toras school context, server-side scope, existing CRM and first school/class/student/family return journey."
+    },
+    {
+      "id": "03-classroom-integration",
+      "depends_on": [
+        "02-school-scope-crm"
+      ],
+      "scope": "Bind current Leadership Board, assignments, attendance and signed points with a shared identity/permission model."
+    },
+    {
+      "id": "04-classroom-ui-audio",
+      "depends_on": [
+        "03-classroom-integration"
+      ],
+      "scope": "Reconcile and finish remaining r3 requirements without replaying completed PR26 work."
+    },
+    {
+      "id": "05-separate-program-scope",
+      "depends_on": [
+        "02-school-scope-crm"
+      ],
+      "scope": "Distinct leadership-program enrollment/roles using shared platform; no curriculum expansion."
+    },
+    {
+      "id": "06-release-verification",
+      "depends_on": [
+        "03-classroom-integration",
+        "04-classroom-ui-audio",
+        "05-separate-program-scope"
+      ],
+      "scope": "Exact-commit release and role/workflow/real-device acceptance; each completed slice retains its own evidence."
+    }
+  ]
+}
+

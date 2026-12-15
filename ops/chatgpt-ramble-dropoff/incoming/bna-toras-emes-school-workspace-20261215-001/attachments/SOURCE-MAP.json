@@ -1,0 +1,68 @@
+{
+  "schema_version": "toras-emes.bna-school-source-map.v1",
+  "verified_at_utc": "2026-12-15 05:28:28 UTC",
+  "scope": "Existing BNA platform and CRM; Toras Emes school workspace and its Leadership Board; separate leadership-program scope",
+  "source_repository": {
+    "name": "shloimie-beep/bnei-neviim-academy",
+    "branch": "master",
+    "commit": "338f764ca6074f8d87561352bf9fdd2ea08a084f",
+    "tree": "fc7c6a93d141acb70a40c7e77dd841ccfd522a74"
+  },
+  "school_repository": {
+    "name": "sdratler/toras-emes",
+    "branch": "main",
+    "commit": "ace6d0fd5794895b9df68a31245a31d6c289c162",
+    "tree": "429fb3222a7967a0127c01dae6197e724df50e78"
+  },
+  "candidates": [
+    {
+      "url": "https://github.com/shloimie-beep/bnei-neviim-academy/pull/134",
+      "head": "d23cbc2f321b55ea073b0bb0ee5c887bf7be50a7",
+      "state": "open",
+      "merged": false,
+      "draft": true
+    },
+    {
+      "url": "https://github.com/shloimie-beep/bnei-neviim-academy/pull/138",
+      "head": "7d3778522f1d5614c9bc5a6b5442f5629fdfa879",
+      "state": "open",
+      "merged": false,
+      "draft": true
+    },
+    {
+      "branch": "codex/platform-bna-workspace-agent-actions",
+      "head": "9e7efb3179c63bbb52571a9fc811773a24bccb7a",
+      "ahead_of_master": 2,
+      "behind_master": 159,
+      "production_proof": false,
+      "local_preview_only": true
+    }
+  ],
+  "visual_reference": {
+    "path": "ops/codex-runs/2026-07-21-platform-bna-workspace-agent-actions/bna-school.png",
+    "ref": "9e7efb3179c63bbb52571a9fc811773a24bccb7a",
+    "blob": "eb54044d30c0bae6b3e2a1d7d34360b49fb9d5d4",
+    "inspected": true,
+    "kind": "historical localhost no-database preview"
+  },
+  "existing_asset_map": "docs/visual-assets-source-of-truth.md",
+  "main_handoff": "docs/bna-school-workspace-handoff.md",
+  "bna_codex_packet": "ops/chatgpt-ramble-dropoff/incoming/bna-toras-emes-school-workspace-20261215-001",
+  "scope_correction": "BNA software/workspaces/CRM. No fishing camp, new curriculum or project-book import is part of this change.",
+  "status": {
+    "source_audit": "complete_for_named_sources",
+    "source_publication": "included_in_repository_delivery; containing_commit_is_publication_evidence",
+    "runtime_changes": false,
+    "student_data_changes": false,
+    "deployment_performed": false,
+    "codex_pickup_observed": false
+  },
+  "known_gaps": [
+    "Current private Codex worktree and watcher heartbeat are not visible; committed control tower is historical.",
+    "BNA school/control-plane drafts need selective reconciliation with current master, not blind merge.",
+    "Current browser acceptance of integrated Toras school CRM is not established.",
+    "Private source access remains dependent on existing authorized school connections.",
+    "Every historical pamphlet is not asserted to be located; existing asset map retains actual source gaps."
+  ],
+  "school_sources": "See private Toras main handoff and source map; no private record contents copied here."
+}

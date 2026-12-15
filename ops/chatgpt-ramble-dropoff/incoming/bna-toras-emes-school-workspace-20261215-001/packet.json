@@ -1,0 +1,75 @@
+{
+  "packet_id": "bna-toras-emes-school-workspace-20261215-001",
+  "schema_version": "bna.chatgpt_dropoff.v1",
+  "created_at": "2026-12-15T05:28:28Z",
+  "source": "chatgpt",
+  "packet_type": "implementation_bundle",
+  "packet_role": "source_reconciliation",
+  "lane_key": "platform-toras-emes-school-adoption",
+  "owner": "ChatGPT",
+  "source_thread": "Toras Emes school workspace and BNA CRM implementation, December 15 2026",
+  "operator_raw_id": "RAW-20261215-601",
+  "workspace": "platform_control",
+  "project": "toras-emes-school-adoption",
+  "status": "ready_for_codex_audit",
+  "priority": "high",
+  "scope_summary": "Reuse the existing BNA Operations/CRM platform and unfinished school shell to establish Toras Emes as a school workspace, integrating its current class and Leadership Board. This packet owns source reconciliation and the first scoped integration; downstream work follows the included dependency plan.",
+  "next_action": "Refresh current master and control tower; reconcile current source with PR134/138 and the July21 branch; compile and validate the first school-scope/CRM vertical slice, then continue authorized implementation.",
+  "out_of_scope": [
+    "Fishing camp and new curriculum imports",
+    "Wholesale merge of old divergent branches",
+    "New external CRM runtime",
+    "Unrelated provider records or branding",
+    "Secret copying, message sends, production record migration or new access grants beyond existing operator authorization"
+  ],
+  "source_statements_covered": [
+    "S1 Existing BNA CRM and workspace UI are the implementation foundation.",
+    "S2 Toras Emes is a school workspace; integrate the current Leadership Board and class records.",
+    "S3 Separate leadership program/service scope shares platform primitives without sharing school records implicitly.",
+    "S4 Make source, UI instructions, assets and implementation order accessible to Codex.",
+    "S5 Latest correction excludes fishing-program work."
+  ],
+  "expected_outputs": [
+    "Reconciled current source/design/route map",
+    "Current Product Quality Compiler/Definition of Ready for first slice",
+    "Registered Toras school identity and scoped CRM/classroom integration through bounded implementation",
+    "Separate code, deployment and live verification receipts"
+  ],
+  "acceptance_criteria": [
+    "Use current original BNA source and preserve existing Toras identities.",
+    "Reuse existing workspace selector and CRM contact workspace.",
+    "Unknown/unauthorized school never falls back to BNA records.",
+    "Preserve current teacher, student-record and classroom-display boundaries.",
+    "No implementation or live-completion claim without corresponding evidence."
+  ],
+  "tests_expected": [
+    "Current dropoff/PQC validators for the selected lane",
+    "Synthetic school/role/class/contact isolation and session switching",
+    "CRM-to-family/student/class navigation and return context",
+    "Existing Toras score/Undo/private-section workflows",
+    "Responsive UI and exact-deployment smoke after implementation"
+  ],
+  "known_blockers": [
+    "Current Codex local dirty state and watcher pickup are unobserved; refresh the historical control tower.",
+    "School/control-plane source candidates are not merged/deployed; reconcile them rather than assuming availability.",
+    "Private Toras sources require the existing authorized repository and school connections."
+  ],
+  "local_state_warning": "Committed GitHub source is visible. Local Codex work and the running fleet are not; the control tower inspected here is dated July 13.",
+  "files_included": [
+    "packet.json",
+    "RAW.md",
+    "CODEX_PROMPT.md",
+    "MANIFEST.json",
+    "status.json",
+    "PATCHES.md",
+    "attachments/SOURCE-MAP.json",
+    "attachments/ROUTER-AND-DAG.json"
+  ],
+  "requires_operator_decision": false,
+  "external_write_required": false,
+  "external_writes_performed": false,
+  "external_write_scope_note": "This packet records repository handoff only; no app/provider/database changes, sends, access grants or deployment were performed.",
+  "secrets_included": false,
+  "private_data_included": false
+}
+

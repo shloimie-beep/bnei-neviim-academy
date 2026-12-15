@@ -1,0 +1,82 @@
+{
+  "packet_id": "bna-toras-emes-school-workspace-20261215-001",
+  "schema_version": "bna.chatgpt_dropoff_manifest.v1",
+  "generated_by": "chatgpt",
+  "target_repo": "shloimie-beep/bnei-neviim-academy",
+  "target_branch": "master",
+  "packet_type": "implementation_bundle",
+  "packet_role": "source_reconciliation",
+  "lane_key": "platform-toras-emes-school-adoption",
+  "files": [
+    {
+      "path": "packet.json",
+      "purpose": "Packet metadata and evidence",
+      "sha256": "8090530eae4532bb6e1ba9b372e22901598611f591aaaba942c6e0cf42e1cf0b",
+      "bytes": 4139
+    },
+    {
+      "path": "RAW.md",
+      "purpose": "Privacy-safe operator scope correction",
+      "sha256": "5c19d2f2833aab289904fc448fe38a62747e13145c704ede13bc214b4dc15145",
+      "bytes": 1107
+    },
+    {
+      "path": "CODEX_PROMPT.md",
+      "purpose": "Concrete current-source integration instructions",
+      "sha256": "e714d84e27ac95f65615eebc748f1d92cb7178f723f50ffa3dc4bead1d2cac2d",
+      "bytes": 7886
+    },
+    {
+      "path": "status.json",
+      "purpose": "Packet metadata and evidence",
+      "sha256": "d7d3f3a666be5a15d5e77782c4964a141c18b7191455acc5fb00d5280ff033dd",
+      "bytes": 1607
+    },
+    {
+      "path": "PATCHES.md",
+      "purpose": "Packet metadata and evidence",
+      "sha256": "e3c0947119946fcdb0d9b6eca70a37cf21451051da252abf5c7292203fd23e51",
+      "bytes": 456
+    },
+    {
+      "path": "attachments/SOURCE-MAP.json",
+      "purpose": "Packet metadata and evidence",
+      "sha256": "4bc4cb2e4fefb671f416381e1d8c76927d46056b8d90df1ef77207829f856400",
+      "bytes": 2988
+    },
+    {
+      "path": "attachments/ROUTER-AND-DAG.json",
+      "purpose": "Packet metadata and evidence",
+      "sha256": "abaafd275be5eded9ad792195782e2a6b95dd6c98488b7be37e7767130e194f4",
+      "bytes": 2704
+    }
+  ],
+  "proposed_repo_changes": [
+    "Reconcile and selectively reuse existing school scope/shell/CRM source.",
+    "Integrate Toras school/class/record relationships without a new unrelated UI."
+  ],
+  "tests_expected": [
+    "Current dropoff/PQC validators for the selected lane",
+    "Synthetic school/role/class/contact isolation and session switching",
+    "CRM-to-family/student/class navigation and return context",
+    "Existing Toras score/Undo/private-section workflows",
+    "Responsive UI and exact-deployment smoke after implementation"
+  ],
+  "known_blockers": [
+    "Current Codex local dirty state and watcher pickup are unobserved; refresh the historical control tower.",
+    "School/control-plane source candidates are not merged/deployed; reconcile them rather than assuming availability.",
+    "Private Toras sources require the existing authorized repository and school connections."
+  ],
+  "risk_notes": [
+    "Unmerged historical source is not production proof.",
+    "Unknown-workspace fallback must not select BNA school records.",
+    "No private student records or raw chat are copied into this public packet."
+  ],
+  "handoff_rules": [
+    "Audit and claim an isolated lane before edits.",
+    "Validate the bounded Product Quality Compiler/Definition of Ready before UI implementation.",
+    "Use existing authorization and release rules; do not ask the operator to repeat routine scope decisions.",
+    "Retain source, implementation, deployment and saved-data proof separately."
+  ],
+  "handback_required": true
+}
