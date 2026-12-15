@@ -11468,6 +11468,10 @@ async function sendOperationsShell(req, res) {
   // must resolve to a permitted directory entry before serving the Operations shell.
   if (requested && key !== 'platform' && !workspaceProjectKey(key)) {
     try {
+      const project = await getWorkspaceProjectByKey(key);
+      if (!project || project.status !== 'active') {
+        return res.status(404).set('Cache-Control', 'private, no-store').send('Workspace unavailable.');
+      }
       const directory = await buildWorkspaceDirectoryForIdentity({ identity: req.opsIdentity, req });
       if (!directory.categories.some(category => category.workspaces.some(item => item.key === key))) {
         return res.status(404).set('Cache-Control', 'private, no-store').send('Workspace unavailable.');
@@ -19988,14 +19992,10 @@ ALTER TABLE bna_google_connections ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 
 ALTER TABLE bna_google_connections ADD COLUMN IF NOT EXISTS metadata JSONB DEFAULT '{}';
 ALTER TABLE bna_google_connections ADD COLUMN IF NOT EXISTS connected_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
 ALTER TABLE bna_google_connections ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
-ALTER TABLE signups ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_parent_leads ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_contact_communications ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
-ALTER TABLE bna_students ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_payment_log ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_payment_intake ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
-ALTER TABLE bna_accountability_events ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
-ALTER TABLE bna_group_goals ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_content_jobs ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_class_sessions ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_content_bundles ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
@@ -20059,6 +20059,10 @@ ALTER TABLE signups ALTER COLUMN parent_email DROP NOT NULL;
 `;
 
 const createWorkspaceLinkedColumnsSQL = `
+ALTER TABLE bna_students ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
+ALTER TABLE signups ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
+ALTER TABLE bna_accountability_events ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
+ALTER TABLE bna_group_goals ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_students ADD COLUMN IF NOT EXISTS person_id INTEGER REFERENCES bna_people(id) ON DELETE SET NULL;
 ALTER TABLE bna_students ADD COLUMN IF NOT EXISTS workspace_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_students ADD COLUMN IF NOT EXISTS household_id INTEGER REFERENCES bna_households(id) ON DELETE SET NULL;
@@ -35247,9 +35251,10 @@ async function initDb() {
     return;
   }
   try {
+    await pool.query(createProjectsSQL);
+    await pool.query(createContentJobsSQL);
     await pool.query(createSignupsTableSQL);
     await pool.query(createSignupAgreementSignaturesSQL);
-    await pool.query(createProjectsSQL);
     await pool.query(createTasksTableSQL);
     await pool.query(createProjectMembersSQL);
     await pool.query(createAutomationCenterSQL);
@@ -35320,7 +35325,6 @@ async function initDb() {
     await pool.query(createDeviceAccessRulesSQL);
     await pool.query(createDeviceAccessSessionsSQL);
     await pool.query(createGroupGoalsSQL);
-    await pool.query(createContentJobsSQL);
     await pool.query(createGroupGoalEntriesSQL);
     await pool.query(createProjectMeetingsSQL);
     await pool.query(createClassSessionsSQL);
@@ -94707,6 +94711,7 @@ app.post('/api/bna/migrate-db', requireAdmin, async (req, res) => {
   try {
     await pool.query(MIGRATION_SQL);
     await pool.query(createProjectsSQL);
+    await pool.query(createContentJobsSQL);
     await pool.query(createProjectMembersSQL);
     await pool.query(createWorkspacePlatformSQL);
     await pool.query(createWorkspaceAccountsSQL);
@@ -94732,7 +94737,6 @@ app.post('/api/bna/migrate-db', requireAdmin, async (req, res) => {
     await pool.query(createSupportTicketsSQL);
     await pool.query(createTicketCompatibilityViewsSQL);
     await pool.query(createAssistantSQL);
-    await pool.query(createContentJobsSQL);
     await pool.query(createProjectMeetingsSQL);
     await pool.query(createClassSessionsSQL);
     await pool.query(createOneTimeQuestionReviewsSQL);

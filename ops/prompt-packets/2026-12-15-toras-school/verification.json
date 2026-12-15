@@ -76,5 +76,12 @@
       }
     ]
   },
-  "production_verified": false
+  "production_verified": false,
+  "actual_server": {
+    "target": "Original server.js, isolated local process, empty disposable PostgreSQL, synthetic school and operator membership",
+    "schema_initialized": true,
+    "after_initialization": "GET /api/bna/workspace-directory returned 200 with one Toras Emes school. Authorized school launch returned 303 to the fixed Academy origin. Logged out returned 401, unknown school and unknown workspace each returned 404, and generic BNA CRM rejected the private school scope with 403.",
+    "stability_change": "Create projects and content jobs before dependent signup DDL and create required project columns before running the workspace backfill. This allows cold start in addition to already initialized deployments.",
+    "release_dependency": "The BNA_WEBSITE_ONLY_NO_DB_BOOT switch intentionally skips schema initialization. A deployment keeping that protection needs a separate scoped registration of the one school project and readback."
+  }
 }
