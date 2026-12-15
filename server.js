@@ -62049,7 +62049,7 @@ app.get('/api/bna/group-goals', requireAdmin, async (req, res) => {
     );
     res.json({ goals: result.rows });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(err.statusCode || 500).json({ error: err.message });
   }
 });
 
