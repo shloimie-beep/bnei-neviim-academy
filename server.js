@@ -11078,6 +11078,11 @@ app.use(express.json({
 }));
 app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 app.use(compression({ threshold: 1024 }));
+app.use('/api/bna', (req, res, next) => schoolWorkspace.protectSchoolData(req, res, next));
+app.get(['/operations.html', '/operations-bootstrap.html'], (req, res, next) => {
+  if (!schoolWorkspace.requestsSchoolWorkspace(req)) return next();
+  return res.set('Cache-Control', 'private, no-store').redirect(303, schoolWorkspace.SCHOOL_LAUNCH_PATH);
+});
 
 function sanitizePerformanceRoutePath(value = '') {
   const raw = String(value || '/').slice(0, 1200);
@@ -11452,7 +11457,25 @@ function setPublicStaticAssetCacheHeader(res, normalizedPath) {
   return false;
 }
 
-function sendOperationsShell(req, res) {
+async function sendOperationsShell(req, res) {
+  if (schoolWorkspace.requestsSchoolWorkspace(req)) {
+    res.set('Cache-Control', 'private, no-store');
+    return res.redirect(303, schoolWorkspace.SCHOOL_LAUNCH_PATH);
+  }
+  const requested = req.query.workspace || req.query.workspace_key;
+  const key = normalizeWorkspaceKey(requested);
+  // Core workspaces retain their existing navigation. Other explicit workspace links
+  // must resolve to a permitted directory entry before serving the Operations shell.
+  if (requested && key !== 'platform' && !workspaceProjectKey(key)) {
+    try {
+      const directory = await buildWorkspaceDirectoryForIdentity({ identity: req.opsIdentity, req });
+      if (!directory.categories.some(category => category.workspaces.some(item => item.key === key))) {
+        return res.status(404).set('Cache-Control', 'private, no-store').send('Workspace unavailable.');
+      }
+    } catch {
+      return res.status(503).set('Cache-Control', 'private, no-store').send('Workspace access could not be checked. Please try again.');
+    }
+  }
   setOperationsShellCacheHeader(res);
   res.sendFile(path.join(__dirname, 'public', 'operations-bootstrap.html'));
 }
@@ -13527,6 +13550,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_bna_automation_runs_run_key
   WHERE run_key IS NOT NULL AND trim(run_key) <> '';
 `;
 
+const schoolWorkspace = require('./src/lib/bna/school-workspace');
+
 const createWorkspaceAccountsSQL = `
 CREATE TABLE IF NOT EXISTS bna_people (
   id SERIAL PRIMARY KEY,
@@ -13567,6 +13592,7 @@ ALTER TABLE bna_projects
   ADD CONSTRAINT bna_projects_language_default_check
   CHECK (language_default IN ('en', 'he'));
 CREATE UNIQUE INDEX IF NOT EXISTS idx_bna_projects_slug_unique ON bna_projects(slug) WHERE slug IS NOT NULL;
+${schoolWorkspace.registerSchoolSQL}
 
 CREATE TABLE IF NOT EXISTS bna_workspace_memberships (
   id SERIAL PRIMARY KEY,
@@ -41487,14 +41513,21 @@ async function buildWorkspaceDirectoryForIdentity({ identity = null, req = null,
     if (projectKey) membershipByWorkspace.set(projectKey, membership);
   });
 
+  const registeredSchool = await schoolWorkspace.getSchoolRegistration(db, identity);
   const itemsByKey = new Map();
   const reviewItems = [];
   const addRecord = (record, source) => {
-    const key = workspaceDirectoryRecordKey(record);
+    let key = workspaceDirectoryRecordKey(record);
     if (!key) return;
+    const isSchool = key === schoolWorkspace.SCHOOL_KEY || schoolWorkspace.isTorasWorkspace(record.slug) || (registeredSchool && record.id === registeredSchool.id);
+    if (isSchool) {
+      if (source !== 'bna_projects' || !registeredSchool || registeredSchool.id !== record.id) return;
+      key = schoolWorkspace.SCHOOL_KEY;
+      record = { ...record, workspace_key: key };
+    }
     if (key === 'super_admin') return;
     if (!allScope && key !== activeKey) return;
-    if (!shouldShowWorkspaceDirectoryRecord(record, { allScope, membershipByWorkspace, source })) return;
+    if (!isSchool && !shouldShowWorkspaceDirectoryRecord(record, { allScope, membershipByWorkspace, source })) return;
     const item = workspaceDirectoryItemFromRecord(record, { identity, activeKey, membershipByWorkspace, source });
     if (!item) {
       if (allScope) {
@@ -41508,6 +41541,7 @@ async function buildWorkspaceDirectoryForIdentity({ identity = null, req = null,
       }
       return;
     }
+    if (isSchool) item.target = { workspace: schoolWorkspace.SCHOOL_KEY, path: schoolWorkspace.SCHOOL_LAUNCH_PATH };
     const existing = itemsByKey.get(item.key) || null;
     const mergedSource = existing?.source && existing.source !== item.source ? `${existing.source},${item.source}` : (item.source || existing?.source);
     itemsByKey.set(item.key, existing
@@ -41624,7 +41658,13 @@ async function buildBnaIdentityPayload({ identity = null, req = null, actor = 'a
     ? workspaceKeyForProject(identity.scope.projectKey)
     : '';
   const activeKey = scopedWorkspace || requested || (memberships[0]?.project_key ? workspaceKeyForProject(memberships[0].project_key) : DEFAULT_PROJECT_KEY);
-  const activeWorkspace = await getWorkspaceProjectByKey(activeKey, db)
+  const selectedProject = await getWorkspaceProjectByKey(activeKey, db);
+  if (!selectedProject && activeKey !== 'platform' && !workspaceProjectKey(activeKey)) {
+    const error = new Error('Workspace unavailable.');
+    error.statusCode = 404;
+    throw error;
+  }
+  const activeWorkspace = selectedProject
     || await getProjectByKey(DEFAULT_PROJECT_KEY, db).catch(() => null)
     || fallbackWorkspaceProjectRow(activeKey);
   const role = identity?.role || (memberships.find((item) => item.project_key === activeWorkspace?.project_key)?.role) || actor;
@@ -73798,6 +73838,13 @@ app.post('/api/bna/session/workspace', requireAdmin, async (req, res) => {
   try {
     const key = normalizeWorkspaceKey(req.body?.workspace_key || req.body?.workspace || req.body?.key);
     if (!key) return res.status(400).json({ error: 'workspace_key is required' });
+    if (key === schoolWorkspace.SCHOOL_KEY) {
+      res.set('Cache-Control', 'private, no-store');
+      if (!await schoolWorkspace.getSchoolRegistration(pool, req.opsIdentity)) {
+        return res.status(403).json({ error: 'Your current account cannot open this school workspace.' });
+      }
+      return res.json({ success: true, workspace_key: key, launch_path: schoolWorkspace.SCHOOL_LAUNCH_PATH });
+    }
     assertWorkspaceAccess(req, key);
     const workspace = await getWorkspaceProjectByKey(key);
     if (!workspace) return res.status(404).json({ error: 'Workspace was not found' });
@@ -95009,6 +95056,7 @@ app.get('/agent-review/session', async (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'agent-review-session.html'));
 });
 
+app.get('/operations/school/:schoolKey', requireAdmin, (req, res) => schoolWorkspace.schoolLaunch(req, res, pool));
 app.get(['/operations', '/operations/agents/runs/:runKey'], requireAdmin, sendOperationsShell);
 
 // Telegram webhook handler

@@ -1,18 +1,21 @@
 {
   "packet_id": "bna-toras-emes-school-workspace-20261215-001",
-  "status": "ready_for_codex_audit",
-  "owner": "ChatGPT",
+  "status": "in_progress",
+  "owner": "Codex",
   "lane_key": "platform-toras-emes-school-adoption",
   "created_at": "2026-12-15T05:28:28Z",
-  "updated_at": "2026-12-15T05:28:28Z",
-  "picked_up_by": null,
-  "picked_up_at": null,
+  "updated_at": "2026-12-15T06:36:10.423989+00:00",
+  "picked_up_by": "Codex / platform",
+  "picked_up_at": "2026-12-15T06:25:00Z",
   "raw_ids_created": [],
-  "requirement_ids_created": [],
+  "requirement_ids_created": [
+    "REQ-20261215-202",
+    "REQ-20261215-203"
+  ],
   "decision_ids_created": [],
-  "implementation_status": "source_audited_handoff_prepared; school_adoption_not_started_by_this_packet",
+  "implementation_status": "BNA scoped adapter implemented and locally verified; paired school and live acceptance remain open.",
   "agent_mode_audit_ready": true,
-  "next_action": "Refresh current master and control tower; reconcile current source with PR134/138 and the July21 branch; compile and validate the first school-scope/CRM vertical slice, then continue authorized implementation.",
+  "next_action": "Review the original BNA branch alongside the private school-side staff landing. Verify both deployed commits and a permitted dual-session workflow before acceptance.",
   "verification": [
     "Current original BNA and Toras source metadata inspected.",
     "Existing Operations/CRM code and unfinished school source identified.",
@@ -21,11 +24,12 @@
   ],
   "evidence": [
     "attachments/SOURCE-MAP.json",
-    "attachments/ROUTER-AND-DAG.json"
+    "attachments/ROUTER-AND-DAG.json",
+    "ops/prompt-packets/2026-12-15-toras-school/workspace.product-quality.json",
+    "ops/prompt-packets/2026-12-15-toras-school/verification.json",
+    "tests/school-workspace.test.js"
   ],
   "remaining_blockers": [
-    "Current Codex local dirty state and watcher pickup are unobserved; refresh the historical control tower.",
-    "School/control-plane source candidates are not merged/deployed; reconcile them rather than assuming availability.",
-    "Private Toras sources require the existing authorized repository and school connections."
+    "Production school and BNA service release and dual-session staff acceptance have not been performed."
   ]
 }

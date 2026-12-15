@@ -1,6 +1,6 @@
 {
   "registry_version": "bna-action-registry-v1",
-  "updated_at": "2026-07-13T10:35:00+03:00",
+  "updated_at": "2026-12-15T06:36:10.423989+00:00",
   "policy": {
     "visible_action_rule": "Every visible enabled action must have a working handler, working route, registered helper command, or an explicit disabled/coming-soon reason.",
     "external_write_rule": "External sends, publishes, charges, syncs, DNS writes, uploads, credential copies, and access grants require explicit approval and audit evidence.",
@@ -11,6 +11,24 @@
     ]
   },
   "actions": [
+    {
+      "action_id": "ACTION-TORAS-SCHOOL-LAUNCH",
+      "label": "Toras Emes",
+      "surface": "operations_workspace_directory",
+      "route": "/operations",
+      "selector_hint": "[data-action-id=\"ACTION-TORAS-SCHOOL-LAUNCH\"]",
+      "expected_behavior": "Authorized School selection takes the browser to the independently authenticated Academy staff workspace.",
+      "permission": "active_platform_owner_or_scoped_school_staff",
+      "status": "active",
+      "test": {
+        "type": "school_workspace_launch",
+        "expected_result": "The current registered school can open. Unknown school, inactive or unrelated membership and a lookup outage cannot redirect."
+      },
+      "related_goal_ids": [
+        "REQ-20261215-202",
+        "REQ-20261215-203"
+      ]
+    },
     {
       "action_id": "ACTION-OPERATIONS-HELPER-OPEN",
       "label": "BNA Helper",

@@ -2214,6 +2214,8 @@ function workspaceDirectoryRecords() {
     });
     if (!records.size) WORKSPACE_FALLBACKS.forEach(addRecord);
     workspaceSettings.forEach(workspace => {
+        // School eligibility is returned by the authenticated directory only.
+        if (workspaceRecordKey(workspace) === 'toras_emes') return;
         if (directoryCategories.length && records.has(workspaceRecordKey(workspace))) return;
         addRecord(workspace);
     });
@@ -2295,7 +2297,7 @@ function renderWorkspaceSwitcher() {
                         <div class="workspace-option-group" data-workspace-group aria-label="${escapeHtml(group.label)} workspaces">
                             <div class="workspace-group-label">${escapeHtml(group.label)}</div>
                             ${group.items.map(option => `
-                                <button type="button" class="workspace-option ${active === option.id ? 'active' : ''}" ${option.id === 'rabbi_sheller_provider' ? 'data-action-id="ACTION-ONETIME-WORKSPACE-VIEW"' : ''} data-workspace-option data-workspace-kind="${escapeHtml(option.displayCategory)}" data-workspace-label="${escapeHtml(`${option.label} ${option.displayCategoryLabel || option.typeLabel} ${option.description || ''}`)}" ${active === option.id ? 'aria-current="true"' : ''} ${option.enabled ? `onclick="switchWorkspace('${option.id}')"` : `onclick="showNotConfigured('This login cannot switch into ${escapeHtml(option.label)}')" aria-disabled="true"`}>
+                                <button type="button" class="workspace-option ${active === option.id ? 'active' : ''}" ${option.id === 'toras_emes' ? 'data-action-id="ACTION-TORAS-SCHOOL-LAUNCH"' : option.id === 'rabbi_sheller_provider' ? 'data-action-id="ACTION-ONETIME-WORKSPACE-VIEW"' : ''} data-workspace-option data-workspace-kind="${escapeHtml(option.displayCategory)}" data-workspace-label="${escapeHtml(`${option.label} ${option.displayCategoryLabel || option.typeLabel} ${option.description || ''}`)}" ${active === option.id ? 'aria-current="true"' : ''} ${option.enabled ? `onclick="switchWorkspace('${option.id}')"` : `onclick="showNotConfigured('This login cannot switch into ${escapeHtml(option.label)}')" aria-disabled="true"`}>
                                     <span class="workspace-option-main">
                                         <strong>${escapeHtml(option.label)}</strong>
                                         <small>${escapeHtml(option.scope_label || option.description || option.workspace_key || option.id)}</small>
@@ -2341,6 +2343,10 @@ function setWorkspaceDirectoryFilter(filterId = 'all') {
 }
 
 function switchWorkspace(workspaceId) {
+    if (normalizeWorkspaceKey(workspaceId) === 'toras_emes') {
+        window.location.assign('/operations/school/toras-emes');
+        return;
+    }
     currentWorkspaceId = normalizeWorkspaceKey(workspaceId) || 'platform';
     firstPartyCrmContactsPayload = null;
     firstPartyCrmTimelinePayload = null;

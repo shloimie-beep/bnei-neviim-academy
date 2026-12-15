@@ -1,0 +1,402 @@
+{
+  "schema_version": "pqc.v1",
+  "packet_id": "PKT-20261215-601",
+  "parent_raw_id": "RAW-20261215-601",
+  "source_statement_ids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "stage": "STAGE_3_CODEX_IMPLEMENTATION",
+  "packet_role": "IMPLEMENTATION_PACKET",
+  "title": "School selection and independent Academy sign-in",
+  "created_at": "2026-12-15",
+  "workspace_key": "platform_control",
+  "project_key": "toras-emes-school-adoption",
+  "view_classes": [
+    "SHLOIMIE_PLATFORM_SUPPORT",
+    "RABBI_PROVIDER_ADMIN"
+  ],
+  "operator_intent_summary": "Select the registered Toras Emes school in Operations and open the existing school service under its own staff identity.",
+  "decisions_captured": [
+    "Use the existing Operations selector and the school-owned class, family, timeline and task records.",
+    "The BNA project key toras_emes maps to the Academy school key toras-emes. Preserve existing memberships and review identity collisions."
+  ],
+  "out_of_scope": [
+    "School database migration, granting membership, provider enrollments, new credentials and production cutover."
+  ],
+  "affected_routes": [
+    "/operations",
+    "/api/bna/workspace-directory",
+    "/api/bna/session/workspace",
+    "/operations/school/toras-emes"
+  ],
+  "affected_files": [
+    "server.js",
+    "public/operations.html",
+    "public/js/operations-shell.js",
+    "src/lib/bna/school-workspace.js"
+  ],
+  "current_state": {
+    "inspection_targets": [
+      "Original master 98d12941",
+      "existing project/membership and active login tables",
+      "server.js directory/session routes",
+      "Operations workspace switcher",
+      "July school shell and PR134/138"
+    ],
+    "known_blockers": [
+      "Production dual-session acceptance requires independently authorized school and Operations accounts on the candidate release."
+    ]
+  },
+  "product_quality_expansion": {
+    "trigger_phrases": [
+      "professional"
+    ],
+    "expanded_phrases": {
+      "professional": "Retain the native selector, school label, scoped selection, keyboard access, fixed sign-in boundary and stable Back behavior."
+    }
+  },
+  "requirements": [
+    {
+      "id": "REQ-20261215-202",
+      "statement": "Register one unambiguous school identity and authorize its launch using a current active identity.",
+      "expected_result": "A permitted operator reaches the fixed school route. Other scopes receive a bounded unavailable state.",
+      "acceptance_criteria": [
+        "Verify multiple tenants, inactive status and absent bindings.",
+        "Retry returns the same fixed destination without issuing a grant or creating a second student record."
+      ]
+    }
+  ],
+  "definition_of_ready": {
+    "required": true,
+    "criteria": [
+      "Current source and unmerged sources identified.",
+      "Directory, identity, launch URL and existing school service ownership confirmed.",
+      "Actor, data boundaries and verification criteria documented."
+    ]
+  },
+  "state_matrix": {
+    "loading": {
+      "route": "/operations/school/toras-emes",
+      "viewport": "390/430/768/1024/1440",
+      "auth_role": "Platform operator",
+      "workspace_project": "toras_emes",
+      "how_to_enter_state": "Open the workspace directory while its records load.",
+      "expected_visible_title": "Workspace Directory",
+      "expected_visible_message": "Open the workspace directory while its records load.",
+      "expected_primary_action": "Return to Operations",
+      "expected_secondary_actions": [
+        "Back"
+      ],
+      "forbidden_content": [
+        "School private data from BNA or another workspace"
+      ],
+      "screenshot_required": true,
+      "aria_semantic_expectation": "Use a native link or button, with an accessible name.",
+      "accessibility_expectation": "Keyboard and touch can reach existing controls.",
+      "test_smoke_assertion": "Open the workspace directory while its records load.",
+      "requirement_id": "REQ-20261215-202"
+    },
+    "empty": {
+      "route": "/operations/school/toras-emes",
+      "viewport": "390/430/768/1024/1440",
+      "auth_role": "Platform operator",
+      "workspace_project": "toras_emes",
+      "how_to_enter_state": "Open a directory without a registered school.",
+      "expected_visible_title": "Workspace Directory",
+      "expected_visible_message": "Open a directory without a registered school.",
+      "expected_primary_action": "Return to Operations",
+      "expected_secondary_actions": [
+        "Back"
+      ],
+      "forbidden_content": [
+        "School private data from BNA or another workspace"
+      ],
+      "screenshot_required": true,
+      "aria_semantic_expectation": "Use a native link or button, with an accessible name.",
+      "accessibility_expectation": "Keyboard and touch can reach existing controls.",
+      "test_smoke_assertion": "Open a directory without a registered school.",
+      "requirement_id": "REQ-20261215-202"
+    },
+    "populated": {
+      "route": "/operations/school/toras-emes",
+      "viewport": "390/430/768/1024/1440",
+      "auth_role": "Platform operator",
+      "workspace_project": "toras_emes",
+      "how_to_enter_state": "Choose Toras Emes from the returned School group.",
+      "expected_visible_title": "Workspace Directory",
+      "expected_visible_message": "Toras Emes",
+      "expected_primary_action": "Open school",
+      "expected_secondary_actions": [
+        "Back"
+      ],
+      "forbidden_content": [
+        "School private data from BNA or another workspace"
+      ],
+      "screenshot_required": true,
+      "aria_semantic_expectation": "Use a native link or button, with an accessible name.",
+      "accessibility_expectation": "Keyboard and touch can reach existing controls.",
+      "test_smoke_assertion": "Choose Toras Emes from the returned School group.",
+      "requirement_id": "REQ-20261215-202"
+    },
+    "filtered_empty": {
+      "route": "/operations/school/toras-emes",
+      "viewport": "390/430/768/1024/1440",
+      "auth_role": "Platform operator",
+      "workspace_project": "toras_emes",
+      "how_to_enter_state": "Search the directory for an unmatched name.",
+      "expected_visible_title": "Workspace Directory",
+      "expected_visible_message": "Search the directory for an unmatched name.",
+      "expected_primary_action": "Return to Operations",
+      "expected_secondary_actions": [
+        "Back"
+      ],
+      "forbidden_content": [
+        "School private data from BNA or another workspace"
+      ],
+      "screenshot_required": true,
+      "aria_semantic_expectation": "Use a native link or button, with an accessible name.",
+      "accessibility_expectation": "Keyboard and touch can reach existing controls.",
+      "test_smoke_assertion": "Search the directory for an unmatched name.",
+      "requirement_id": "REQ-20261215-202"
+    },
+    "error": {
+      "route": "/operations/school/toras-emes",
+      "viewport": "390/430/768/1024/1440",
+      "auth_role": "Platform operator",
+      "workspace_project": "toras_emes",
+      "how_to_enter_state": "Retry the school launch when registration lookup is unavailable.",
+      "expected_visible_title": "Workspace Directory",
+      "expected_visible_message": "Retry the school launch when registration lookup is unavailable.",
+      "expected_primary_action": "Return to Operations",
+      "expected_secondary_actions": [
+        "Back"
+      ],
+      "forbidden_content": [
+        "School private data from BNA or another workspace"
+      ],
+      "screenshot_required": true,
+      "aria_semantic_expectation": "Use a native link or button, with an accessible name.",
+      "accessibility_expectation": "Keyboard and touch can reach existing controls.",
+      "test_smoke_assertion": "Retry the school launch when registration lookup is unavailable.",
+      "requirement_id": "REQ-20261215-202"
+    },
+    "blocked_setup": {
+      "route": "/operations/school/toras-emes",
+      "viewport": "390/430/768/1024/1440",
+      "auth_role": "Platform operator",
+      "workspace_project": "toras_emes",
+      "how_to_enter_state": "Open the staff landing before school identity registration.",
+      "expected_visible_title": "Workspace Directory",
+      "expected_visible_message": "Open the staff landing before school identity registration.",
+      "expected_primary_action": "Return to Operations",
+      "expected_secondary_actions": [
+        "Back"
+      ],
+      "forbidden_content": [
+        "School private data from BNA or another workspace"
+      ],
+      "screenshot_required": true,
+      "aria_semantic_expectation": "Use a native link or button, with an accessible name.",
+      "accessibility_expectation": "Keyboard and touch can reach existing controls.",
+      "test_smoke_assertion": "Open the staff landing before school identity registration.",
+      "requirement_id": "REQ-20261215-202"
+    },
+    "preview_only": {
+      "route": "/operations/school/toras-emes",
+      "viewport": "390/430/768/1024/1440",
+      "auth_role": "Platform operator",
+      "workspace_project": "toras_emes",
+      "how_to_enter_state": "Review the historical July image as an audit reference.",
+      "expected_visible_title": "Workspace Directory",
+      "expected_visible_message": "Review the historical July image as an audit reference.",
+      "expected_primary_action": "Return to Operations",
+      "expected_secondary_actions": [
+        "Back"
+      ],
+      "forbidden_content": [
+        "School private data from BNA or another workspace"
+      ],
+      "screenshot_required": true,
+      "aria_semantic_expectation": "Use a native link or button, with an accessible name.",
+      "accessibility_expectation": "Keyboard and touch can reach existing controls.",
+      "test_smoke_assertion": "Review the historical July image as an audit reference.",
+      "requirement_id": "REQ-20261215-202"
+    },
+    "success_readback": {
+      "route": "/operations/school/toras-emes",
+      "viewport": "390/430/768/1024/1440",
+      "auth_role": "Platform operator",
+      "workspace_project": "toras_emes",
+      "how_to_enter_state": "Read the authorized launch redirect and check the exact destination.",
+      "expected_visible_title": "Workspace Directory",
+      "expected_visible_message": "Read the authorized launch redirect and check the exact destination.",
+      "expected_primary_action": "Return to Operations",
+      "expected_secondary_actions": [
+        "Back"
+      ],
+      "forbidden_content": [
+        "School private data from BNA or another workspace"
+      ],
+      "screenshot_required": true,
+      "aria_semantic_expectation": "Use a native link or button, with an accessible name.",
+      "accessibility_expectation": "Keyboard and touch can reach existing controls.",
+      "test_smoke_assertion": "Read the authorized launch redirect and check the exact destination.",
+      "requirement_id": "REQ-20261215-202"
+    },
+    "permission_denied": {
+      "route": "/operations/school/toras-emes",
+      "viewport": "390/430/768/1024/1440",
+      "auth_role": "Scoped provider",
+      "workspace_project": "toras_emes",
+      "how_to_enter_state": "Visit the school launch with a separate provider identity.",
+      "expected_visible_title": "School workspace unavailable",
+      "expected_visible_message": "Visit the school launch with a separate provider identity.",
+      "expected_primary_action": "Return to Operations",
+      "expected_secondary_actions": [
+        "Back"
+      ],
+      "forbidden_content": [
+        "School private data from BNA or another workspace"
+      ],
+      "screenshot_required": true,
+      "aria_semantic_expectation": "Use a native link or button, with an accessible name.",
+      "accessibility_expectation": "Keyboard and touch can reach existing controls.",
+      "test_smoke_assertion": "Visit the school launch with a separate provider identity.",
+      "requirement_id": "REQ-20261215-202"
+    },
+    "mobile_drawer_or_detail_state": {
+      "route": "/operations/school/toras-emes",
+      "viewport": "390/430/768/1024/1440",
+      "auth_role": "Platform operator",
+      "workspace_project": "toras_emes",
+      "how_to_enter_state": "Use the keyboard or touch on the compact workspace selector.",
+      "expected_visible_title": "Workspace Directory",
+      "expected_visible_message": "Use the keyboard or touch on the compact workspace selector.",
+      "expected_primary_action": "Return to Operations",
+      "expected_secondary_actions": [
+        "Back"
+      ],
+      "forbidden_content": [
+        "School private data from BNA or another workspace"
+      ],
+      "screenshot_required": true,
+      "aria_semantic_expectation": "Use a native link or button, with an accessible name.",
+      "accessibility_expectation": "Keyboard and touch can reach existing controls.",
+      "test_smoke_assertion": "Use the keyboard or touch on the compact workspace selector.",
+      "requirement_id": "REQ-20261215-202"
+    }
+  },
+  "visual_quality": {
+    "screenshot_requirements": [
+      {
+        "viewport": 1440,
+        "route": "/operations",
+        "target": "School filter and selection using a synthetic identity"
+      },
+      {
+        "viewport": 1024,
+        "route": "/operations",
+        "target": "School filter and selection using a synthetic identity"
+      },
+      {
+        "viewport": 768,
+        "route": "/operations",
+        "target": "School filter and selection using a synthetic identity"
+      },
+      {
+        "viewport": 430,
+        "route": "/operations",
+        "target": "School filter and selection using a synthetic identity"
+      },
+      {
+        "viewport": 390,
+        "route": "/operations",
+        "target": "School filter and selection using a synthetic identity"
+      }
+    ],
+    "findings": []
+  },
+  "accessibility": {
+    "controls": "Existing keyboard-operable workspace selector; plain navigable error recovery."
+  },
+  "action_states": [
+    {
+      "label": "Open Toras Emes",
+      "selector_or_action_key": "school-workspace-launch",
+      "action_state": "TEST_ONLY",
+      "owner": "BNA Operations",
+      "external_write": false,
+      "handler_or_blocker": "/operations/school/toras-emes",
+      "registry_required": true
+    }
+  ],
+  "data_requirements": [
+    "Unique project identity",
+    "active school registration",
+    "current Ops identity",
+    "active platform or school membership",
+    "destination school authorization"
+  ],
+  "security_privacy": {
+    "browser_content_untrusted": true,
+    "no_ghl_runtime": true,
+    "scope_rules": [
+      "An Operations login conveys no Academy identity or credentials. Private school records stay in the school service."
+    ]
+  },
+  "external_provider_policy": "EXPLICITLY_OUT_OF_SCOPE",
+  "implementation_batches": [
+    {
+      "scope": "School registration, deliberate selection and absolute launch",
+      "instructions": [
+        "Look up access again on click and reject unavailable schools.",
+        "Reuse the generated shell and preserve existing provider selection."
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "command_or_check": "node --test tests/school-workspace.test.js",
+      "expected_result": "Scoped behavior passes."
+    }
+  ],
+  "evidence": {
+    "expected_paths": [
+      "tests/school-workspace.test.js",
+      "ops/chatgpt-ramble-dropoff/incoming/bna-toras-emes-school-workspace-20261215-001/status.json"
+    ]
+  },
+  "app_visible": true,
+  "deployment_gate": "LIVE_SMOKE_REQUIRED_BEFORE_DONE",
+  "definition_of_done": {
+    "required": true,
+    "criteria": [
+      "Synthetic access, retry and navigation checks pass.",
+      "Exact deployed commits and both authenticated destinations are verified."
+    ]
+  },
+  "trace": {
+    "raw_input_path": "ops/chatgpt-ramble-dropoff/incoming/bna-toras-emes-school-workspace-20261215-001/RAW.md",
+    "compiled_packet_path": "ops/prompt-packets/2026-12-15-toras-school/workspace.product-quality.json",
+    "validator_result_path": "ops/product-quality-compiler/validation/latest-product-quality-validation.json",
+    "tool_actions_expected": [
+      "Refresh and inspect both codebases",
+      "Validate and test synthetic roles"
+    ],
+    "skipped_actions_policy": "Keep external school acceptance open until verified.",
+    "blocker_decisions": [],
+    "evidence_paths": [
+      "ops/chatgpt-ramble-dropoff/incoming/bna-toras-emes-school-workspace-20261215-001/status.json"
+    ],
+    "final_status_path": "ops/chatgpt-ramble-dropoff/incoming/bna-toras-emes-school-workspace-20261215-001/status.json",
+    "next_packet_path": "Toras Emes active execution run"
+  },
+  "next_packet": {
+    "type": "VERIFIER_PACKET",
+    "description": "Accept independent school landing and connected family workflow."
+  }
+}
