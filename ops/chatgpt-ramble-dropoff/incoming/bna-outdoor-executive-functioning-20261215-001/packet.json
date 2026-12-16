@@ -1,0 +1,69 @@
+{
+  "packet_id": "bna-outdoor-executive-functioning-20261215-001",
+  "schema_version": "bna.chatgpt_dropoff.v1",
+  "created_at": "2026-12-15T19:18:00-05:00",
+  "source": "chatgpt",
+  "packet_type": "implementation_bundle",
+  "packet_role": "source_reconciliation",
+  "lane_key": "platform-provider-outdoor-enrichment",
+  "owner": "ChatGPT",
+  "source_thread": "December 15 outdoor executive-functioning and BNA program brainstorm",
+  "operator_raw_id": "RAW-20261215-602",
+  "workspace": "platform_control",
+  "project": "outdoor-executive-functioning-proposal",
+  "status": "ready_for_codex_audit",
+  "priority": "normal",
+  "scope_summary": "Dependent next-product handoff: BNA as common education/CRM/accountability platform; proposed outdoor executive-functioning group with weekly fishing delivered via the existing JLFA provider. Audit and prepare the shared provider/program boundaries, while leaving unapproved business activation and UI/copy choices deferred.",
+  "next_action": "Refresh existing BNA school adoption lane and JLFA owning contracts; register the separate provider/program proposal, perform the bounded source audit, and return a fixture-based enrollment/accountability integration plan. Do not stall already-authorized school work.",
+  "out_of_scope": [
+    "No new live program, public website copy, active Stripe product, price replacement, marketing messages, school data export, live roster migration, external grants or leases.",
+    "No summer-camp obligation or staffing commitment.",
+    "No competing school-workspace implementation or JLFA billing writer."
+  ],
+  "source_statements_covered": [
+    "S1 Outdoor executive-functioning program, working name only; proposed $500 per boy per month and cohort of 4 to 10.",
+    "S2 Physical activity, music, hands-on project, coaching and one fishing outing per week.",
+    "S3 Consider shared premises or a larger rented residence; research suitability before commitment.",
+    "S4 Prepare next Codex packet using BNA existing provider/accountability infrastructure and preserve current work.",
+    "S5 Earlier direct direction: fishing is a BNA service provider, while premium individual Life Skills remains a separate offering and the school workspace stays isolated."
+  ],
+  "expected_outputs": [
+    "Source and data ownership map",
+    "Draft program configuration and enrollment/accountability contract with synthetic fixture plan",
+    "One list of business/venue/approval decisions and no duplicate active queues"
+  ],
+  "acceptance_criteria": [
+    "A single BNA platform with explicit school, provider and family scopes; no second school identity, CRM or point ledger.",
+    "Separate Outdoor Executive Functioning program enrollment from high-ticket Life Skills 1:1 and existing JLFA offers; use a versioned draft $500/month proposal, not a live price change.",
+    "Each weekly fishing session is referenced by a scoped provider/booking ID; JLFA remains authoritative for its calendar, parent form, trip safety/logistics, and approved offer receipts.",
+    "Coaching goals, session observations, individual next steps and parent-safe summaries use shared BNA primitives with explicit authorization and evidence, never automatic access to school-private data.",
+    "Return proof of source audit and exact remaining decisions; code/deployment/real customer operations each require their actual approved scope and evidence."
+  ],
+  "tests_expected": [
+    "Validate the existing dropoff contract and refresh the active run/control tower before code.",
+    "Check the provider-to-program-to-enrollment vertical slice in disposable data, including wrong-tenant, wrong-child, stale workspace, parent-safe projection and no auto-sends/charges.",
+    "Check idempotent natural-language point and coaching-event writes, exact source references, deferred discussion items, and no duplicate school points.",
+    "Reconcile existing JLFA calendar/booking/offer/payment source and sandbox fixtures without changing active products or customer records.",
+    "If UI is authorized later, compile and pass PQC, capture real responsive screenshots and state/action tests, and use the established deployment gate."
+  ],
+  "known_blockers": [
+    "Current local Codex worktree, ownership and fleet pickup are not visible to this GitHub session. Refresh rather than start overlapping work.",
+    "BNA PR 201 is still open/draft; coordinated school production integration is not yet verified. Continue its existing owner and release path.",
+    "Final program name, ages, weekly timetable, venue/use approval, licensing classification, insurance, staffing, cancellation policy and actual parent demand are not yet settled.",
+    "JLFA billing issue 237 is still open; its owning Drive contracts govern the current offer. Do not overwrite the existing $650 monthly Fishing Club offer with this proposed distinct $500 membership."
+  ],
+  "local_state_warning": "Control tower on committed master is dated July 13; live worktree not observed.",
+  "files_included": [
+    "packet.json",
+    "RAW.md",
+    "CODEX_PROMPT.md",
+    "PATCHES.md",
+    "MANIFEST.json",
+    "status.json"
+  ],
+  "requires_operator_decision": true,
+  "external_write_required": false,
+  "external_writes_performed": false,
+  "secrets_included": false,
+  "private_data_included": false
+}
