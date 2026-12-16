@@ -1,0 +1,5 @@
+# Redacted operator source — December 15, 2026
+
+Direct request (business intent only, personal/household details omitted): explore an outdoor executive-functioning program, with four to ten boys at $500/month each, a gym or physical training, music, projects, coaching, and one fishing outing per week. Consider renting an appropriate inexpensive space or larger house in NMB. Prepare the next Codex implementation handoff and continue research. Earlier direction: BNA is the common microschool/accountability/CRM and service-provider platform; Fishing Academy is one provider, and premium individual Life Skills is a separate offering. The owner would prefer not to personally operate a summer fishing camp.
+
+Working name and all additional schedule, age, staffing, forecast and location details are proposals, not approved live product configuration. No lease, hires, actual child registrations, external communication, live payment, clinical service or final name is authorized by this packet. This follow-up extends the earlier school-only packet's scope for separate provider planning; it does not rewrite its school lane or import Fishing's customer records.
