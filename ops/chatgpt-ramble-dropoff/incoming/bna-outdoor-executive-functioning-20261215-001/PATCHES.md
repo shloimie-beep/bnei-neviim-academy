@@ -1,3 +1,3 @@
-# Prepared handoff
+# Prepared source and implementation brief
 
-No runtime code patch is included. Use the existing provider, program, identity, coaching, billing and booking source after audit. Program specifics are proposals; no live activation, rebrand, billing changes or production writes are authorized. Existing school work continues independently.
+No runtime code patch is included. The public-funnel directions now supersede this packet's older public-copy prohibition. Codex owns isolated source changes, current-state visual audit, PQC, tests, deployment and live readback. Financial/venue/referral/fundraising proposals remain unactivated. Preserve original articles and existing customer/school records. See CODEX_PROMPT.md and PUBLIC-FUNNEL-BRIEF.md.

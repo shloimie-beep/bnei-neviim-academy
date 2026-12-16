@@ -1,0 +1,118 @@
+{
+  "schema_version": "bna.chatgpt_router_dag.v1",
+  "raw_id": "RAW-20261215-602",
+  "classification": [
+    "SUPER_RAMBLE",
+    "PRODUCT_QUALITY",
+    "UI_VISUAL_AUDIT",
+    "UI_IMPLEMENTATION",
+    "CRM_PIPELINE",
+    "PROVIDER_SETUP",
+    "SECURITY_PRIVACY",
+    "SOURCE_OF_TRUTH_UPDATE",
+    "DECISION_REQUIRED",
+    "COMMUNICATIONS_EMAIL"
+  ],
+  "confidence": "high",
+  "reasons": [
+    "Public offer/navigation/hero/forms/AI and business model changed in one operator source.",
+    "Email forward is a separate completed action; payments, venue and data migration are separate decisions."
+  ],
+  "workspace": "platform_control",
+  "project": "outdoor-executive-functioning-proposal",
+  "view_classes": [
+    "PUBLIC_GUEST",
+    "PARENT_PROSPECT",
+    "SUPPORTER",
+    "AUTHORIZED_OPERATOR"
+  ],
+  "product_surfaces": [
+    "BNA public home/nav/legacy routes",
+    "existing program/trip/support interest",
+    "public-safe AI portfolio",
+    "scoped Life Skills/Fishing upstream"
+  ],
+  "pqc_required": true,
+  "super_ramble_splitter_required": true,
+  "current_state_visual_audit_required": true,
+  "implementation_forbidden_until_definition_of_ready": true,
+  "no_ghl_runtime": true,
+  "recommended_packet_sequence": [
+    {
+      "key": "00-control-tower",
+      "depends_on": [],
+      "owner": "Codex",
+      "scope": "Refresh local ownership/run and register delta once."
+    },
+    {
+      "key": "01-current-state-visual-audit",
+      "depends_on": [
+        "00-control-tower"
+      ],
+      "owner": "Codex",
+      "scope": "Real public route/state/screenshot and upstream audit; archive original articles."
+    },
+    {
+      "key": "02-public-cleanup",
+      "depends_on": [
+        "01-current-state-visual-audit"
+      ],
+      "requirements": [
+        "951",
+        "952"
+      ],
+      "scope": "Remove selected stale public content; preserve original assets, essays and private apps."
+    },
+    {
+      "key": "03-interest-funnel",
+      "depends_on": [
+        "02-public-cleanup"
+      ],
+      "requirements": [
+        "953",
+        "954",
+        "955"
+      ],
+      "scope": "Reviewed hero/program/trips interest using existing contract."
+    },
+    {
+      "key": "04-ai-portfolio-support",
+      "depends_on": [
+        "01-current-state-visual-audit"
+      ],
+      "requirements": [
+        "957",
+        "958",
+        "960"
+      ],
+      "scope": "Public-safe demos, original essay identity, verified policy/support purpose; no implied donation launch."
+    },
+    {
+      "key": "05-qr-release-proof",
+      "depends_on": [
+        "03-interest-funnel"
+      ],
+      "requirements": [
+        "961"
+      ],
+      "scope": "Generate verified QR, targeted tests, release/live evidence; AI can release separately once ready."
+    },
+    {
+      "key": "business-decisions",
+      "depends_on": [],
+      "requirements": [
+        "956",
+        "959"
+      ],
+      "owner": "Shloimie",
+      "scope": "Venue, fees and referral terms; do not block public cleanup."
+    }
+  ],
+  "next_exact_packet": "00-control-tower followed by 01-current-state-visual-audit; use current repo schema and register referenced child scopes in the existing execution run.",
+  "external_blockers": [
+    "Committed control tower is stale July13; actual local worktree/pickup not visible.",
+    "Final marketing wording/assets, exact AI essay, venue use/capacity, age cutoff, price and trip schedule require source/decision resolution.",
+    "Referral terms and donor recipient/fund/payment claims are proposals; no activation yet."
+  ],
+  "handback_rule": "Complete only the bounded unit, record evidence/blocker and continue the next unblocked unit. This parent is a handoff, not a schema-validation or deployment claim."
+}

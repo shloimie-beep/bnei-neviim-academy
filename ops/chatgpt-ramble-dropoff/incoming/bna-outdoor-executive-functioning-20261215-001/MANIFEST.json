@@ -5,48 +5,60 @@
   "target_repo": "shloimie-beep/bnei-neviim-academy",
   "target_branch": "master",
   "packet_type": "implementation_bundle",
-  "packet_role": "source_reconciliation",
+  "packet_role": "source_reconciliation_and_public_funnel_brief",
   "lane_key": "platform-provider-outdoor-enrichment",
   "files": [
     {
       "path": "RAW.md",
-      "purpose": "Privacy-safe source and proposed boundaries"
+      "purpose": "Preserved operator source and correction chronology"
     },
     {
       "path": "CODEX_PROMPT.md",
-      "purpose": "Source reconciliation, scoped design, proposed business model and verification instructions"
+      "purpose": "Execution boundaries and bounded next steps"
+    },
+    {
+      "path": "PUBLIC-FUNNEL-BRIEF.md",
+      "purpose": "Exact sources, route/form/state/visual requirements and business proposals"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "purpose": "Stable delta requirements and decision split"
+    },
+    {
+      "path": "ROUTER-AND-DAG.json",
+      "purpose": "Router classification and bounded work dependencies"
     },
     {
       "path": "PATCHES.md",
-      "purpose": "No runtime changes"
+      "purpose": "No runtime code patch; source-reconciliation scope"
     }
   ],
   "proposed_repo_changes": [
-    "Register the distinct dependent proposal and reconcile current provider/enrollment/accountability source; prepare test-only fixture contract and decisions.",
-    "Reconcile latest year-round grade 3–5 program and reuse existing Life Skills coaching/guest intake, with same-enrollment seasonal offer and calendar; test-only design, no live changes."
+    "Update existing public-funnel/program packet, then Codex implements approved cleanup and reviewed UI in its isolated owning lane.",
+    "Retain provider contracts and school/private-data isolation; do not activate proposed prices/referrals/donations or lease."
   ],
   "tests_expected": [
-    "Validate the existing dropoff contract and refresh the active run/control tower before code.",
-    "Check the provider-to-program-to-enrollment vertical slice in disposable data, including wrong-tenant, wrong-child, stale workspace, parent-safe projection and no auto-sends/charges.",
-    "Check idempotent natural-language point and coaching-event writes, exact source references, deferred discussion items, and no duplicate school points.",
-    "Reconcile existing JLFA calendar/booking/offer/payment source and sandbox fixtures without changing active products or customer records.",
-    "If UI is authorized later, compile and pass PQC, capture real responsive screenshots and state/action tests, and use the established deployment gate."
+    "Refresh local control tower and run current dropoff/PQC/Definition-of-Ready checks before UI implementation.",
+    "Adapt existing article-navigation, co-op form/join and support form tests to the selected public direction.",
+    "Verify receipt, uncertain-save retry/idempotency, scope, upstream mapping and no automatic enrollment/charges/sends.",
+    "Verify EN/HE phone/tablet/desktop, carousel controls/reduced motion, nav/back, public privacy and private-route isolation.",
+    "Export/scan QR only after signed-out target routes pass; record scoped commit, approved deploy and live exact-SHA readback."
   ],
   "known_blockers": [
-    "Current local Codex worktree, ownership and fleet pickup are not visible to this GitHub session. Refresh rather than start overlapping work.",
-    "BNA PR 201 is still open/draft; coordinated school production integration is not yet verified. Continue its existing owner and release path.",
-    "Final program name, regular/summer price, summer calendar, exact weekly meeting/outing arrangement, venue/use approval, licensing, insurance, staffing, consent and demand remain decisions; grades 3–5 and continuous membership are now selected.",
-    "JLFA billing issue 237 is still open; its owning Drive contracts govern the current offer. Do not overwrite the existing $650 monthly Fishing Club offer with this proposed distinct $500–600 membership."
+    "Committed control tower is stale July13; actual local worktree/pickup not visible.",
+    "Final marketing wording/assets, exact AI essay, venue use/capacity, age cutoff, price and trip schedule require source/decision resolution.",
+    "Referral terms and donor recipient/fund/payment claims are proposals; no activation yet."
   ],
   "risk_notes": [
-    "Home occupation and childcare classification not established.",
-    "Do not confuse $500 proposal with the existing Fishing offer.",
-    "No implicit school/provider data sharing or parallel ledger."
+    "Exact original AI essay remains unidentified; preserve source versions.",
+    "Venue capacity/use and financial assumptions are not verified quotes or approval.",
+    "One public BNA brand does not imply shared school/program data or payment ownership."
   ],
   "handoff_rules": [
-    "Use one existing active run and existing owners.",
-    "Audit current sources and validate PQC before any later approved UI code.",
-    "No unapproved live launch, spending, external writes or data migration."
+    "Use this existing packet and current local ownership; do not duplicate school PR201 or other provider/payment writers.",
+    "Run current visual/PQC audit before product edits; continue approved unblocked cleanup.",
+    "Keep proposed prices, referral activation, entity/fund claims and new data transfers as decisions."
   ],
-  "handback_required": true
+  "handback_required": true,
+  "updated_at": "2026-12-16T01:43:38-05:00"
 }

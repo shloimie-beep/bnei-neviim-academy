@@ -1,0 +1,469 @@
+{
+  "packet_id": "bna-outdoor-executive-functioning-20261215-001",
+  "source": "RAW.md",
+  "requirements": [
+    {
+      "id": "REQ-20261216-951",
+      "title": "Archive and remove public blog promotion",
+      "source_id": "RAW-20261215-602",
+      "source_statement_ids": [
+        "S1"
+      ],
+      "source_path": "RAW.md",
+      "workspace_key": "platform_control",
+      "project_key": "outdoor-executive-functioning-proposal",
+      "owner": "Codex",
+      "category": "public-cleanup",
+      "priority": "high",
+      "batch_id": "public-cleanup",
+      "depends_on": [],
+      "status": "not_started",
+      "implementation_status": "approved_direction",
+      "can_continue_without_operator": true,
+      "blocker": null,
+      "blocker_owner": null,
+      "next_action": "Refresh source/visual audit and complete approved removal safely.",
+      "acceptance_criteria": [
+        "Remove general blog discovery in shared/fallback EN/HE nav and homepage; preserve original content before route changes; unknown AI essay remains recoverable."
+      ],
+      "evidence": [],
+      "verification": [],
+      "implementation_files": [],
+      "implementation_commit": null,
+      "pushed_commit": null,
+      "pull_request": null,
+      "deployment_required": true,
+      "deployment_id": null,
+      "deployed_commit": null,
+      "live_smoke": null,
+      "superseded_by": null,
+      "updated_at": "2026-12-16T01:43:38-05:00"
+    },
+    {
+      "id": "REQ-20261216-952",
+      "title": "Retire public school-opening offer and old tagline",
+      "source_id": "RAW-20261215-602",
+      "source_statement_ids": [
+        "S2"
+      ],
+      "source_path": "RAW.md",
+      "workspace_key": "platform_control",
+      "project_key": "outdoor-executive-functioning-proposal",
+      "owner": "Codex",
+      "category": "public-cleanup",
+      "priority": "high",
+      "batch_id": "public-cleanup",
+      "depends_on": [
+        "REQ-20261216-951"
+      ],
+      "status": "not_started",
+      "implementation_status": "approved_direction",
+      "can_continue_without_operator": true,
+      "blocker": null,
+      "blocker_owner": null,
+      "next_action": "Refresh source/visual audit and complete approved removal safely.",
+      "acceptance_criteria": [
+        "Reachable public copy, metadata, FAQ and helper context reflect enrichment direction; private school apps and records remain intact."
+      ],
+      "evidence": [],
+      "verification": [],
+      "implementation_files": [],
+      "implementation_commit": null,
+      "pushed_commit": null,
+      "pull_request": null,
+      "deployment_required": true,
+      "deployment_id": null,
+      "deployed_commit": null,
+      "live_smoke": null,
+      "superseded_by": null,
+      "updated_at": "2026-12-16T01:43:38-05:00"
+    },
+    {
+      "id": "REQ-20261216-953",
+      "title": "Prepare and implement reviewed enrichment hero",
+      "source_id": "RAW-20261215-602",
+      "source_statement_ids": [
+        "S3"
+      ],
+      "source_path": "RAW.md",
+      "workspace_key": "platform_control",
+      "project_key": "outdoor-executive-functioning-proposal",
+      "owner": "Codex",
+      "category": "interest-funnel",
+      "priority": "normal",
+      "batch_id": "interest-funnel",
+      "depends_on": [
+        "REQ-20261216-952"
+      ],
+      "status": "not_started",
+      "implementation_status": "copy_review_required",
+      "can_continue_without_operator": false,
+      "blocker": "Proposed marketing wording/assets require the copy review requested in the conversation.",
+      "blocker_owner": "Shloimie / source owner",
+      "next_action": "Continue the bounded DAG unit; surface only its unresolved choice.",
+      "acceptance_criteria": [
+        "Main after-school NMB grades 3–5 offer, fixed CTA, authorized images rotating about 2 seconds, pause/reduced-motion and stable mobile layout."
+      ],
+      "evidence": [],
+      "verification": [],
+      "implementation_files": [],
+      "implementation_commit": null,
+      "pushed_commit": null,
+      "pull_request": null,
+      "deployment_required": true,
+      "deployment_id": null,
+      "deployed_commit": null,
+      "live_smoke": null,
+      "superseded_by": null,
+      "updated_at": "2026-12-16T01:43:38-05:00"
+    },
+    {
+      "id": "REQ-20261216-954",
+      "title": "Adapt the existing guest interest journey",
+      "source_id": "RAW-20261215-602",
+      "source_statement_ids": [
+        "S4"
+      ],
+      "source_path": "RAW.md",
+      "workspace_key": "platform_control",
+      "project_key": "outdoor-executive-functioning-proposal",
+      "owner": "Codex",
+      "category": "interest-funnel",
+      "priority": "normal",
+      "batch_id": "interest-funnel",
+      "depends_on": [
+        "REQ-20261216-953"
+      ],
+      "status": "not_started",
+      "implementation_status": "approved_direction",
+      "can_continue_without_operator": true,
+      "blocker": null,
+      "blocker_owner": null,
+      "next_action": "Continue the bounded DAG unit; surface only its unresolved choice.",
+      "acceptance_criteria": [
+        "Program and trip interest reach existing authoritative intake with preserved attribution, consent and real receipts; no forced account or duplicate CRM."
+      ],
+      "evidence": [],
+      "verification": [],
+      "implementation_files": [],
+      "implementation_commit": null,
+      "pushed_commit": null,
+      "pull_request": null,
+      "deployment_required": true,
+      "deployment_id": null,
+      "deployed_commit": null,
+      "live_smoke": null,
+      "superseded_by": null,
+      "updated_at": "2026-12-16T01:43:38-05:00"
+    },
+    {
+      "id": "REQ-20261216-955",
+      "title": "Capture Sunday and summer trip preferences",
+      "source_id": "RAW-20261215-602",
+      "source_statement_ids": [
+        "S5"
+      ],
+      "source_path": "RAW.md",
+      "workspace_key": "platform_control",
+      "project_key": "outdoor-executive-functioning-proposal",
+      "owner": "Codex",
+      "category": "interest-funnel",
+      "priority": "normal",
+      "batch_id": "interest-funnel",
+      "depends_on": [
+        "REQ-20261216-954"
+      ],
+      "status": "not_started",
+      "implementation_status": "approved_direction",
+      "can_continue_without_operator": true,
+      "blocker": null,
+      "blocker_owner": null,
+      "next_action": "Continue the bounded DAG unit; surface only its unresolved choice.",
+      "acceptance_criteria": [
+        "Interest-only preference and group-size capture; no invented dates, reservations, payments or changes to existing customer contracts."
+      ],
+      "evidence": [],
+      "verification": [],
+      "implementation_files": [],
+      "implementation_commit": null,
+      "pushed_commit": null,
+      "pull_request": null,
+      "deployment_required": true,
+      "deployment_id": null,
+      "deployed_commit": null,
+      "live_smoke": null,
+      "superseded_by": null,
+      "updated_at": "2026-12-16T01:43:38-05:00"
+    },
+    {
+      "id": "REQ-20261216-956",
+      "title": "Specify referral promotion for selection",
+      "source_id": "RAW-20261215-602",
+      "source_statement_ids": [
+        "S6"
+      ],
+      "source_path": "RAW.md",
+      "workspace_key": "platform_control",
+      "project_key": "outdoor-executive-functioning-proposal",
+      "owner": "Shloimie",
+      "category": "business-decisions",
+      "priority": "normal",
+      "batch_id": "business-decisions",
+      "depends_on": [],
+      "status": "needs_operator_decision",
+      "implementation_status": "needs_operator_decision",
+      "can_continue_without_operator": false,
+      "blocker": "Exact business terms are being brainstormed; no activation selected.",
+      "blocker_owner": "Shloimie / source owner",
+      "next_action": "Continue the bounded DAG unit; surface only its unresolved choice.",
+      "acceptance_criteria": [
+        "Present proposed 20% own-fare credit per paid friend capped at one free fare after five; do not activate until eligible booking/cancellation/attribution terms selected."
+      ],
+      "evidence": [],
+      "verification": [],
+      "implementation_files": [],
+      "implementation_commit": null,
+      "pushed_commit": null,
+      "pull_request": null,
+      "deployment_required": false,
+      "deployment_id": null,
+      "deployed_commit": null,
+      "live_smoke": null,
+      "superseded_by": null,
+      "updated_at": "2026-12-16T01:43:38-05:00"
+    },
+    {
+      "id": "REQ-20261216-957",
+      "title": "Prepare public-safe AI portfolio and preserve original essay",
+      "source_id": "RAW-20261215-602",
+      "source_statement_ids": [
+        "S7"
+      ],
+      "source_path": "RAW.md",
+      "workspace_key": "platform_control",
+      "project_key": "outdoor-executive-functioning-proposal",
+      "owner": "Codex",
+      "category": "ai-public-content",
+      "priority": "normal",
+      "batch_id": "ai-public-content",
+      "depends_on": [
+        "REQ-20261216-951"
+      ],
+      "status": "not_started",
+      "implementation_status": "partially_blocked",
+      "can_continue_without_operator": true,
+      "blocker": "Exact original AI essay not identified; source preservation and demo preparation can continue.",
+      "blocker_owner": "Shloimie / source owner",
+      "next_action": "Continue the bounded DAG unit; surface only its unresolved choice.",
+      "acceptance_criteria": [
+        "Synthetic/authorized redacted demo images; identify exact original written essay before republishing; no rewriting of that article."
+      ],
+      "evidence": [],
+      "verification": [],
+      "implementation_files": [],
+      "implementation_commit": null,
+      "pushed_commit": null,
+      "pull_request": null,
+      "deployment_required": true,
+      "deployment_id": null,
+      "deployed_commit": null,
+      "live_smoke": null,
+      "superseded_by": null,
+      "updated_at": "2026-12-16T01:43:38-05:00"
+    },
+    {
+      "id": "REQ-20261216-958",
+      "title": "Prepare AI support purpose and policy",
+      "source_id": "RAW-20261215-602",
+      "source_statement_ids": [
+        "S8"
+      ],
+      "source_path": "RAW.md",
+      "workspace_key": "platform_control",
+      "project_key": "outdoor-executive-functioning-proposal",
+      "owner": "Codex",
+      "category": "ai-public-content",
+      "priority": "normal",
+      "batch_id": "ai-public-content",
+      "depends_on": [
+        "REQ-20261216-957"
+      ],
+      "status": "not_started",
+      "implementation_status": "partially_blocked",
+      "can_continue_without_operator": true,
+      "blocker": "Fund recipient and actual controls/claims not verified; draft support-interest work can continue.",
+      "blocker_owner": "Shloimie / source owner",
+      "next_action": "Continue the bounded DAG unit; surface only its unresolved choice.",
+      "acceptance_criteria": [
+        "Reuse support-interest; verified statements about scope, recipient and actual privacy controls; donation activation/claims require verified entity and approval."
+      ],
+      "evidence": [],
+      "verification": [],
+      "implementation_files": [],
+      "implementation_commit": null,
+      "pushed_commit": null,
+      "pull_request": null,
+      "deployment_required": true,
+      "deployment_id": null,
+      "deployed_commit": null,
+      "live_smoke": null,
+      "superseded_by": null,
+      "updated_at": "2026-12-16T01:43:38-05:00"
+    },
+    {
+      "id": "REQ-20261216-959",
+      "title": "Assess venue, price and continuous cohort model",
+      "source_id": "RAW-20261215-602",
+      "source_statement_ids": [
+        "S9"
+      ],
+      "source_path": "RAW.md",
+      "workspace_key": "platform_control",
+      "project_key": "outdoor-executive-functioning-proposal",
+      "owner": "Shloimie",
+      "category": "business-decisions",
+      "priority": "normal",
+      "batch_id": "business-decisions",
+      "depends_on": [],
+      "status": "needs_operator_decision",
+      "implementation_status": "needs_operator_decision",
+      "can_continue_without_operator": false,
+      "blocker": "Exact business terms are being brainstormed; no activation selected.",
+      "blocker_owner": "Shloimie / source owner",
+      "next_action": "Continue the bounded DAG unit; surface only its unresolved choice.",
+      "acceptance_criteria": [
+        "One grades 3–5 group, two weekly meetings, common projects with personal goals and optional same-cohort summer; house/shared-venue financial scenarios are proposals."
+      ],
+      "evidence": [],
+      "verification": [],
+      "implementation_files": [],
+      "implementation_commit": null,
+      "pushed_commit": null,
+      "pull_request": null,
+      "deployment_required": false,
+      "deployment_id": null,
+      "deployed_commit": null,
+      "live_smoke": null,
+      "superseded_by": null,
+      "updated_at": "2026-12-16T01:43:38-05:00"
+    },
+    {
+      "id": "REQ-20261216-960",
+      "title": "Preserve school and provider data boundaries",
+      "source_id": "RAW-20261215-602",
+      "source_statement_ids": [
+        "S10"
+      ],
+      "source_path": "RAW.md",
+      "workspace_key": "platform_control",
+      "project_key": "outdoor-executive-functioning-proposal",
+      "owner": "Codex",
+      "category": "scope-contract",
+      "priority": "normal",
+      "batch_id": "scope-contract",
+      "depends_on": [],
+      "status": "not_started",
+      "implementation_status": "approved_direction",
+      "can_continue_without_operator": true,
+      "blocker": null,
+      "blocker_owner": null,
+      "next_action": "Continue the bounded DAG unit; surface only its unresolved choice.",
+      "acceptance_criteria": [
+        "No school-record migration, automatic cross-program use or new DNS. Storage/processor permission and scope controls must match any policy."
+      ],
+      "evidence": [],
+      "verification": [],
+      "implementation_files": [],
+      "implementation_commit": null,
+      "pushed_commit": null,
+      "pull_request": null,
+      "deployment_required": true,
+      "deployment_id": null,
+      "deployed_commit": null,
+      "live_smoke": null,
+      "superseded_by": null,
+      "updated_at": "2026-12-16T01:43:38-05:00"
+    },
+    {
+      "id": "REQ-20261216-961",
+      "title": "Generate verified QR destinations and release proof",
+      "source_id": "RAW-20261215-602",
+      "source_statement_ids": [
+        "S11"
+      ],
+      "source_path": "RAW.md",
+      "workspace_key": "platform_control",
+      "project_key": "outdoor-executive-functioning-proposal",
+      "owner": "Codex",
+      "category": "release",
+      "priority": "normal",
+      "batch_id": "release",
+      "depends_on": [
+        "REQ-20261216-953",
+        "REQ-20261216-954",
+        "REQ-20261216-955",
+        "REQ-20261216-960"
+      ],
+      "status": "not_started",
+      "implementation_status": "not_started",
+      "can_continue_without_operator": true,
+      "blocker": null,
+      "blocker_owner": null,
+      "next_action": "Continue the bounded DAG unit; surface only its unresolved choice.",
+      "acceptance_criteria": [
+        "Correct signed-out guest routes and referral attribution verified before QR export; responsive/action/API checks and deployed SHA/live readback before Done."
+      ],
+      "evidence": [],
+      "verification": [],
+      "implementation_files": [],
+      "implementation_commit": null,
+      "pushed_commit": null,
+      "pull_request": null,
+      "deployment_required": true,
+      "deployment_id": null,
+      "deployed_commit": null,
+      "live_smoke": null,
+      "superseded_by": null,
+      "updated_at": "2026-12-16T01:43:38-05:00"
+    },
+    {
+      "id": "REQ-20261216-962",
+      "title": "Record requested email forward as already completed",
+      "source_id": "RAW-20261215-602",
+      "source_statement_ids": [
+        "S12"
+      ],
+      "source_path": "RAW.md",
+      "workspace_key": "platform_control",
+      "project_key": "outdoor-executive-functioning-proposal",
+      "owner": "Codex",
+      "category": "separate-email",
+      "priority": "normal",
+      "batch_id": "separate-email",
+      "depends_on": [],
+      "status": "already_satisfied",
+      "implementation_status": "already_satisfied",
+      "can_continue_without_operator": true,
+      "blocker": null,
+      "blocker_owner": null,
+      "next_action": "Do not resend; retain private receipt.",
+      "acceptance_criteria": [
+        "One authorized forward was sent and verified privately; no duplicate send from Codex."
+      ],
+      "evidence": [
+        "Private sent-message receipt verified in originating ChatGPT turn; email metadata intentionally excluded."
+      ],
+      "verification": [],
+      "implementation_files": [],
+      "implementation_commit": null,
+      "pushed_commit": null,
+      "pull_request": null,
+      "deployment_required": false,
+      "deployment_id": null,
+      "deployed_commit": null,
+      "live_smoke": null,
+      "superseded_by": null,
+      "updated_at": "2026-12-16T01:43:38-05:00"
+    }
+  ]
+}

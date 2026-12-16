@@ -4,7 +4,7 @@
   "created_at": "2026-12-15T19:18:00-05:00",
   "source": "chatgpt",
   "packet_type": "implementation_bundle",
-  "packet_role": "source_reconciliation",
+  "packet_role": "source_reconciliation_and_public_funnel_brief",
   "lane_key": "platform-provider-outdoor-enrichment",
   "owner": "ChatGPT",
   "source_thread": "December 15 outdoor executive-functioning and BNA program brainstorm",
@@ -13,53 +13,68 @@
   "project": "outdoor-executive-functioning-proposal",
   "status": "ready_for_codex_audit",
   "priority": "normal",
-  "scope_summary": "Dependent BNA provider/program source reconciliation for a year-round Jewish Leadership Academy (working name): executive-functioning and life-skills coaching for boys in grades 3–5, regular group projects and two weekly meetings, fishing activity, continuing summer extension for same cohort. Reuse the existing Life Skills/Fishing funnel and accountability primitives, not school modules.",
-  "next_action": "Refresh existing BNA school adoption lane and JLFA owning contracts; register the separate provider/program proposal, perform the bounded source audit, and return a fixture-based enrollment/accountability integration plan. Do not stall already-authorized school work.",
+  "scope_summary": "Update the existing program proposal with the selected BNA public pivot: after-school life skills/leadership for grades 3–5 in North Miami Beach, trips interest, original AI essay/portfolio and AI-for-schools support. Prepare precise implementation batches; keep financial and launch terms as proposals.",
+  "next_action": "Refresh local ownership/control tower; register this delta; execute the approved public cleanup and prepare the reviewed interest/AI sections through bounded audit, tests and deployment. Continue unrelated authorized school work.",
   "out_of_scope": [
-    "No new live program, public website copy, active Stripe product, price replacement, marketing messages, school data export, live roster migration, external grants or leases.",
-    "No unrelated standalone summer camp, staffing commitment or automatic enrollment/charge; same-cohort summer extension is part of the proposed design.",
-    "No competing school-workspace implementation or JLFA billing writer."
+    "No lease, staffing commitment, enrollment, new charge, referral-credit activation or public price/date/capacity promise from planning figures.",
+    "No school records export, personal Drive migration, DNS/account/credential changes, new school or duplicate CRM/ledger.",
+    "No rewriting the original AI essay, unredacted pupil/parent screenshots, assumed fellow/grant award or unsupported fundraising/tax claim.",
+    "No duplicate email forwarding; the one requested forward is already complete. No school-points replay."
   ],
   "source_statements_covered": [
-    "S1 Outdoor executive-functioning program, working name only; proposed $500 per boy per month and cohort of 4 to 10.",
-    "S2 Physical activity, music, hands-on project, coaching and one fishing outing per week.",
-    "S3 Consider shared premises or a larger rented residence; research suitability before commitment.",
-    "S4 Prepare next Codex packet using BNA existing provider/accountability infrastructure and preserve current work.",
-    "S5 Earlier direct direction: fishing is a BNA service provider, while premium individual Life Skills remains a separate offering and the school workspace stays isolated.",
-    "S6 Latest correction supersedes ten-month-only/no-summer/age 11–14 assumptions: grades 3–5, year-round same-cohort enrollment, two weekly meetings, shared projects, individual coaching, $500–600 monthly and higher summer price.",
-    "S7 Use existing Life Skills accountability and intake foundations, with a program-specific funnel and no school modules; brand and pricing remain proposed."
+    "S1 Archive and remove public blog promotion",
+    "S2 Retire public school-opening offer and old tagline",
+    "S3 Prepare and implement reviewed enrichment hero",
+    "S4 Adapt the existing guest interest journey",
+    "S5 Capture Sunday and summer trip preferences",
+    "S6 Specify referral promotion for selection",
+    "S7 Prepare public-safe AI portfolio and preserve original essay",
+    "S8 Prepare AI support purpose and policy",
+    "S9 Assess venue, price and continuous cohort model",
+    "S10 Preserve school and provider data boundaries",
+    "S11 Generate verified QR destinations and release proof",
+    "S12 Record requested email forward as already completed"
   ],
   "expected_outputs": [
-    "Source and data ownership map",
-    "Draft program configuration and enrollment/accountability contract with synthetic fixture plan",
-    "One list of business/venue/approval decisions and no duplicate active queues"
+    "Current route/source/ownership and visual baseline",
+    "Approved public cleanup with archive preservation and evidence",
+    "Reviewed enrichment/trip/AI interest specifications, bounded implementation and live proof when applied",
+    "Business decision sheet and pricing/referral/venue proposals kept separate from active offers"
   ],
   "acceptance_criteria": [
-    "A single BNA platform with explicit school, provider and family scopes; no second school identity, CRM or point ledger.",
-    "Separate year-round leadership group enrollment from premium 1:1 and existing JLFA offers; use a versioned draft $500–600/month regular membership and distinct accepted seasonal total, not live price changes.",
-    "Each weekly fishing session is referenced by a scoped provider/booking ID; JLFA remains authoritative for its calendar, parent form, trip safety/logistics, and approved offer receipts.",
-    "Coaching goals, session observations, individual next steps and parent-safe summaries use shared BNA primitives with explicit authorization and evidence, never automatic access to school-private data.",
-    "Return proof of source audit and exact remaining decisions; code/deployment/real customer operations each require their actual approved scope and evidence.",
-    "Reuse existing Life Skills goals, commitments, check-ins and session/recap logic in a scoped provider program without school grades or workbook modules. One cohort project template, individual coaching notes, and same enrollment across regular and summer periods; no duplicate child or double charge."
+    "Remove general blog discovery in shared/fallback EN/HE nav and homepage; preserve original content before route changes; unknown AI essay remains recoverable.",
+    "Reachable public copy, metadata, FAQ and helper context reflect enrichment direction; private school apps and records remain intact.",
+    "Main after-school NMB grades 3–5 offer, fixed CTA, authorized images rotating about 2 seconds, pause/reduced-motion and stable mobile layout.",
+    "Program and trip interest reach existing authoritative intake with preserved attribution, consent and real receipts; no forced account or duplicate CRM.",
+    "Interest-only preference and group-size capture; no invented dates, reservations, payments or changes to existing customer contracts.",
+    "Present proposed 20% own-fare credit per paid friend capped at one free fare after five; do not activate until eligible booking/cancellation/attribution terms selected.",
+    "Synthetic/authorized redacted demo images; identify exact original written essay before republishing; no rewriting of that article.",
+    "Reuse support-interest; verified statements about scope, recipient and actual privacy controls; donation activation/claims require verified entity and approval.",
+    "One grades 3–5 group, two weekly meetings, common projects with personal goals and optional same-cohort summer; house/shared-venue financial scenarios are proposals.",
+    "No school-record migration, automatic cross-program use or new DNS. Storage/processor permission and scope controls must match any policy.",
+    "Correct signed-out guest routes and referral attribution verified before QR export; responsive/action/API checks and deployed SHA/live readback before Done.",
+    "One authorized forward was sent and verified privately; no duplicate send from Codex."
   ],
   "tests_expected": [
-    "Validate the existing dropoff contract and refresh the active run/control tower before code.",
-    "Check the provider-to-program-to-enrollment vertical slice in disposable data, including wrong-tenant, wrong-child, stale workspace, parent-safe projection and no auto-sends/charges.",
-    "Check idempotent natural-language point and coaching-event writes, exact source references, deferred discussion items, and no duplicate school points.",
-    "Reconcile existing JLFA calendar/booking/offer/payment source and sandbox fixtures without changing active products or customer records.",
-    "If UI is authorized later, compile and pass PQC, capture real responsive screenshots and state/action tests, and use the established deployment gate."
+    "Refresh local control tower and run current dropoff/PQC/Definition-of-Ready checks before UI implementation.",
+    "Adapt existing article-navigation, co-op form/join and support form tests to the selected public direction.",
+    "Verify receipt, uncertain-save retry/idempotency, scope, upstream mapping and no automatic enrollment/charges/sends.",
+    "Verify EN/HE phone/tablet/desktop, carousel controls/reduced motion, nav/back, public privacy and private-route isolation.",
+    "Export/scan QR only after signed-out target routes pass; record scoped commit, approved deploy and live exact-SHA readback."
   ],
   "known_blockers": [
-    "Current local Codex worktree, ownership and fleet pickup are not visible to this GitHub session. Refresh rather than start overlapping work.",
-    "BNA PR 201 is still open/draft; coordinated school production integration is not yet verified. Continue its existing owner and release path.",
-    "Final program name, regular/summer price, summer calendar, exact weekly meeting/outing arrangement, venue/use approval, licensing, insurance, staffing, consent and demand remain decisions; grades 3–5 and continuous membership are now selected.",
-    "JLFA billing issue 237 is still open; its owning Drive contracts govern the current offer. Do not overwrite the existing $650 monthly Fishing Club offer with this proposed distinct $500–600 membership."
+    "Committed control tower is stale July13; actual local worktree/pickup not visible.",
+    "Final marketing wording/assets, exact AI essay, venue use/capacity, age cutoff, price and trip schedule require source/decision resolution.",
+    "Referral terms and donor recipient/fund/payment claims are proposals; no activation yet."
   ],
   "local_state_warning": "Control tower on committed master is dated July 13; live worktree not observed.",
   "files_included": [
     "packet.json",
     "RAW.md",
     "CODEX_PROMPT.md",
+    "PUBLIC-FUNNEL-BRIEF.md",
+    "REQUIREMENTS.json",
+    "ROUTER-AND-DAG.json",
     "PATCHES.md",
     "MANIFEST.json",
     "status.json"
@@ -68,5 +83,12 @@
   "external_write_required": false,
   "external_writes_performed": false,
   "secrets_included": false,
-  "private_data_included": false
+  "private_data_included": false,
+  "updated_at": "2026-12-16T01:43:38-05:00",
+  "external_write_scope_note": "These flags refer to production/provider operations initiated by this packet; the separate requested email was completed previously. GitHub documentation publication is this handoff's delivery.",
+  "supersedes": [
+    "Older no-public-copy prohibition for clearly requested BNA public cleanup.",
+    "Earlier ages11–14,4–10-only,ten-month-only and no-summer suggestions.",
+    "Older public co-op/school offer and blog-promotion defaults; preserve historical records and paid contracts."
+  ]
 }

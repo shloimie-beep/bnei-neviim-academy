@@ -4,30 +4,43 @@
   "owner": "ChatGPT",
   "lane_key": "platform-provider-outdoor-enrichment",
   "created_at": "2026-12-15T19:18:00-05:00",
-  "updated_at": "2026-12-15T19:18:00-05:00",
+  "updated_at": "2026-12-16T01:43:38-05:00",
   "picked_up_by": null,
   "picked_up_at": null,
   "raw_ids_created": [],
-  "requirement_ids_created": [],
+  "requirement_ids_created": [
+    "REQ-20261216-951",
+    "REQ-20261216-952",
+    "REQ-20261216-953",
+    "REQ-20261216-954",
+    "REQ-20261216-955",
+    "REQ-20261216-956",
+    "REQ-20261216-957",
+    "REQ-20261216-958",
+    "REQ-20261216-959",
+    "REQ-20261216-960",
+    "REQ-20261216-961",
+    "REQ-20261216-962"
+  ],
   "decision_ids_created": [],
-  "implementation_status": "source_reconciliation_prepared; year_round_grade_3_to_5_correction_added; proposal_not_live",
+  "implementation_status": "public_funnel_delta_prepared; planning_and_source_audit_complete; runtime_not_changed",
   "agent_mode_audit_ready": true,
-  "next_action": "Refresh existing BNA school adoption lane and JLFA owning contracts; register the separate provider/program proposal, perform the bounded source audit, and return a fixture-based enrollment/accountability integration plan. Do not stall already-authorized school work.",
+  "next_action": "Refresh local ownership/control tower; register this delta; execute the approved public cleanup and prepare the reviewed interest/AI sections through bounded audit, tests and deployment. Continue unrelated authorized school work.",
   "verification": [
-    "Committed BNA provider and school workspace source inspected; PR201 draft verified.",
-    "Existing JLFA repo guide and open billing issue237 inspected.",
-    "Existing dropoff templates and control tower read; tower stale, local state unknown.",
-    "No runtime changes or validators run.",
-    "Existing Life Skills source tree and current public-funnel scope guide inspected; latest direct operator correction added. No runtime integration or local validation executed."
+    "Existing packet, repo operating guide/router/dropoff contract and committed control tower read.",
+    "Current homepage serving file, navigation, intake/upstream sources and BNA palette inspected read-only.",
+    "Financial scenarios calculated from user housing budget and explicit unquoted allowances.",
+    "No local runtime validators, app/source changes, live browser test or deployment executed by this handoff."
   ],
   "evidence": [
     "RAW.md",
-    "CODEX_PROMPT.md"
+    "PUBLIC-FUNNEL-BRIEF.md",
+    "REQUIREMENTS.json",
+    "ROUTER-AND-DAG.json"
   ],
   "remaining_blockers": [
-    "Current local Codex worktree, ownership and fleet pickup are not visible to this GitHub session. Refresh rather than start overlapping work.",
-    "BNA PR 201 is still open/draft; coordinated school production integration is not yet verified. Continue its existing owner and release path.",
-    "Final program name, regular/summer price, summer calendar, exact weekly meeting/outing arrangement, venue/use approval, licensing, insurance, staffing, consent and demand remain decisions; grades 3–5 and continuous membership are now selected.",
-    "JLFA billing issue 237 is still open; its owning Drive contracts govern the current offer. Do not overwrite the existing $650 monthly Fishing Club offer with this proposed distinct $500–600 membership."
+    "Committed control tower is stale July13; actual local worktree/pickup not visible.",
+    "Final marketing wording/assets, exact AI essay, venue use/capacity, age cutoff, price and trip schedule require source/decision resolution.",
+    "Referral terms and donor recipient/fund/payment claims are proposals; no activation yet."
   ]
 }
