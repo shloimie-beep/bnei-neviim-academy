@@ -10,14 +10,15 @@
   "raw_ids_created": [],
   "requirement_ids_created": [],
   "decision_ids_created": [],
-  "implementation_status": "source_reconciliation_prepared; proposal_not_live",
+  "implementation_status": "source_reconciliation_prepared; year_round_grade_3_to_5_correction_added; proposal_not_live",
   "agent_mode_audit_ready": true,
   "next_action": "Refresh existing BNA school adoption lane and JLFA owning contracts; register the separate provider/program proposal, perform the bounded source audit, and return a fixture-based enrollment/accountability integration plan. Do not stall already-authorized school work.",
   "verification": [
     "Committed BNA provider and school workspace source inspected; PR201 draft verified.",
     "Existing JLFA repo guide and open billing issue237 inspected.",
     "Existing dropoff templates and control tower read; tower stale, local state unknown.",
-    "No runtime changes or validators run."
+    "No runtime changes or validators run.",
+    "Existing Life Skills source tree and current public-funnel scope guide inspected; latest direct operator correction added. No runtime integration or local validation executed."
   ],
   "evidence": [
     "RAW.md",
@@ -26,7 +27,7 @@
   "remaining_blockers": [
     "Current local Codex worktree, ownership and fleet pickup are not visible to this GitHub session. Refresh rather than start overlapping work.",
     "BNA PR 201 is still open/draft; coordinated school production integration is not yet verified. Continue its existing owner and release path.",
-    "Final program name, ages, weekly timetable, venue/use approval, licensing classification, insurance, staffing, cancellation policy and actual parent demand are not yet settled.",
-    "JLFA billing issue 237 is still open; its owning Drive contracts govern the current offer. Do not overwrite the existing $650 monthly Fishing Club offer with this proposed distinct $500 membership."
+    "Final program name, regular/summer price, summer calendar, exact weekly meeting/outing arrangement, venue/use approval, licensing, insurance, staffing, consent and demand remain decisions; grades 3–5 and continuous membership are now selected.",
+    "JLFA billing issue 237 is still open; its owning Drive contracts govern the current offer. Do not overwrite the existing $650 monthly Fishing Club offer with this proposed distinct $500–600 membership."
   ]
 }
