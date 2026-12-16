@@ -1,0 +1,51 @@
+{
+  "packet_id": "bna-outdoor-executive-functioning-20261215-001",
+  "schema_version": "bna.chatgpt_dropoff_manifest.v1",
+  "generated_by": "chatgpt",
+  "target_repo": "shloimie-beep/bnei-neviim-academy",
+  "target_branch": "master",
+  "packet_type": "implementation_bundle",
+  "packet_role": "source_reconciliation",
+  "lane_key": "platform-provider-outdoor-enrichment",
+  "files": [
+    {
+      "path": "RAW.md",
+      "purpose": "Privacy-safe source and proposed boundaries"
+    },
+    {
+      "path": "CODEX_PROMPT.md",
+      "purpose": "Source reconciliation, scoped design, proposed business model and verification instructions"
+    },
+    {
+      "path": "PATCHES.md",
+      "purpose": "No runtime changes"
+    }
+  ],
+  "proposed_repo_changes": [
+    "Register the distinct dependent proposal and reconcile current provider/enrollment/accountability source; prepare test-only fixture contract and decisions."
+  ],
+  "tests_expected": [
+    "Validate the existing dropoff contract and refresh the active run/control tower before code.",
+    "Check the provider-to-program-to-enrollment vertical slice in disposable data, including wrong-tenant, wrong-child, stale workspace, parent-safe projection and no auto-sends/charges.",
+    "Check idempotent natural-language point and coaching-event writes, exact source references, deferred discussion items, and no duplicate school points.",
+    "Reconcile existing JLFA calendar/booking/offer/payment source and sandbox fixtures without changing active products or customer records.",
+    "If UI is authorized later, compile and pass PQC, capture real responsive screenshots and state/action tests, and use the established deployment gate."
+  ],
+  "known_blockers": [
+    "Current local Codex worktree, ownership and fleet pickup are not visible to this GitHub session. Refresh rather than start overlapping work.",
+    "BNA PR 201 is still open/draft; coordinated school production integration is not yet verified. Continue its existing owner and release path.",
+    "Final program name, ages, weekly timetable, venue/use approval, licensing classification, insurance, staffing, cancellation policy and actual parent demand are not yet settled.",
+    "JLFA billing issue 237 is still open; its owning Drive contracts govern the current offer. Do not overwrite the existing $650 monthly Fishing Club offer with this proposed distinct $500 membership."
+  ],
+  "risk_notes": [
+    "Home occupation and childcare classification not established.",
+    "Do not confuse $500 proposal with the existing Fishing offer.",
+    "No implicit school/provider data sharing or parallel ledger."
+  ],
+  "handoff_rules": [
+    "Use one existing active run and existing owners.",
+    "Audit current sources and validate PQC before any later approved UI code.",
+    "No unapproved live launch, spending, external writes or data migration."
+  ],
+  "handback_required": true
+}
