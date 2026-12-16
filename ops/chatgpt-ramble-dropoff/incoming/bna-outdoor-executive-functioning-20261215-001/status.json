@@ -1,0 +1,32 @@
+{
+  "packet_id": "bna-outdoor-executive-functioning-20261215-001",
+  "status": "ready_for_codex_audit",
+  "owner": "ChatGPT",
+  "lane_key": "platform-provider-outdoor-enrichment",
+  "created_at": "2026-12-15T19:18:00-05:00",
+  "updated_at": "2026-12-15T19:18:00-05:00",
+  "picked_up_by": null,
+  "picked_up_at": null,
+  "raw_ids_created": [],
+  "requirement_ids_created": [],
+  "decision_ids_created": [],
+  "implementation_status": "source_reconciliation_prepared; proposal_not_live",
+  "agent_mode_audit_ready": true,
+  "next_action": "Refresh existing BNA school adoption lane and JLFA owning contracts; register the separate provider/program proposal, perform the bounded source audit, and return a fixture-based enrollment/accountability integration plan. Do not stall already-authorized school work.",
+  "verification": [
+    "Committed BNA provider and school workspace source inspected; PR201 draft verified.",
+    "Existing JLFA repo guide and open billing issue237 inspected.",
+    "Existing dropoff templates and control tower read; tower stale, local state unknown.",
+    "No runtime changes or validators run."
+  ],
+  "evidence": [
+    "RAW.md",
+    "CODEX_PROMPT.md"
+  ],
+  "remaining_blockers": [
+    "Current local Codex worktree, ownership and fleet pickup are not visible to this GitHub session. Refresh rather than start overlapping work.",
+    "BNA PR 201 is still open/draft; coordinated school production integration is not yet verified. Continue its existing owner and release path.",
+    "Final program name, ages, weekly timetable, venue/use approval, licensing classification, insurance, staffing, cancellation policy and actual parent demand are not yet settled.",
+    "JLFA billing issue 237 is still open; its owning Drive contracts govern the current offer. Do not overwrite the existing $650 monthly Fishing Club offer with this proposed distinct $500 membership."
+  ]
+}
