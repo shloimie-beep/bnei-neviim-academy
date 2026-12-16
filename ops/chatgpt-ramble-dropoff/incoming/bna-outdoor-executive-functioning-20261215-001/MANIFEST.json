@@ -22,7 +22,8 @@
     }
   ],
   "proposed_repo_changes": [
-    "Register the distinct dependent proposal and reconcile current provider/enrollment/accountability source; prepare test-only fixture contract and decisions."
+    "Register the distinct dependent proposal and reconcile current provider/enrollment/accountability source; prepare test-only fixture contract and decisions.",
+    "Reconcile latest year-round grade 3–5 program and reuse existing Life Skills coaching/guest intake, with same-enrollment seasonal offer and calendar; test-only design, no live changes."
   ],
   "tests_expected": [
     "Validate the existing dropoff contract and refresh the active run/control tower before code.",
@@ -34,8 +35,8 @@
   "known_blockers": [
     "Current local Codex worktree, ownership and fleet pickup are not visible to this GitHub session. Refresh rather than start overlapping work.",
     "BNA PR 201 is still open/draft; coordinated school production integration is not yet verified. Continue its existing owner and release path.",
-    "Final program name, ages, weekly timetable, venue/use approval, licensing classification, insurance, staffing, cancellation policy and actual parent demand are not yet settled.",
-    "JLFA billing issue 237 is still open; its owning Drive contracts govern the current offer. Do not overwrite the existing $650 monthly Fishing Club offer with this proposed distinct $500 membership."
+    "Final program name, regular/summer price, summer calendar, exact weekly meeting/outing arrangement, venue/use approval, licensing, insurance, staffing, consent and demand remain decisions; grades 3–5 and continuous membership are now selected.",
+    "JLFA billing issue 237 is still open; its owning Drive contracts govern the current offer. Do not overwrite the existing $650 monthly Fishing Club offer with this proposed distinct $500–600 membership."
   ],
   "risk_notes": [
     "Home occupation and childcare classification not established.",
