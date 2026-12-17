@@ -348,7 +348,7 @@ async function authenticate(route, username, password, routePath = '/api/bna/int
       accept: 'application/json',
       authorization: `Basic ${Buffer.from(`${username}:${password}`).toString('base64')}`,
     },
-    method: 'POST',
+    method: route.method.toUpperCase(),
     originalUrl: routePath,
     path: routePath,
     query: {},
@@ -418,6 +418,23 @@ test('scoped One Time owner and admin auth can reach the canonical intake parse 
   assert.equal(admin.req.opsIdentity.scope.type, 'project');
   assert.equal(admin.req.opsIdentity.scope.projectKey, ONE_TIME_PROJECT_KEY);
   assert.equal(admin.req.opsIdentity.displayName, 'Shloimie');
+});
+
+test('a signed-in provider receives a scope denial before foreign group goals are initialized or listed', async () => {
+  const { routes, fakeDb } = loadServerWithFakes();
+  const path = '/api/bna/group-goals';
+  const route = findRoute(routes, 'get', path);
+  const { req, nextCalled } = await authenticate(route, 'rabbi-owner@example.test', 'owner-pass', path);
+  assert.equal(nextCalled, true);
+  assert.equal(req.opsIdentity.scope.projectKey, ONE_TIME_PROJECT_KEY);
+  req.query.project_key = 'other_fixture_program';
+  const calls = fakeDb.queries.length;
+  const result = await invokeRouteHandler(route, req);
+  assert.equal(result.statusCode, 403);
+  assert.deepEqual(Object.keys(result.body), ['error']);
+  const goalAccess = fakeDb.queries.slice(calls).filter(({ sql, params }) =>
+    params.includes(req.query.project_key) || /(?:FROM|INTO) bna_group_goals\b/i.test(sql));
+  assert.equal(goalAccess.length, 0);
 });
 
 test('One Time intake parse API writes and reads back raw intake, parse run, items, and reviews locally', async () => {

@@ -1,6 +1,6 @@
 {
   "registry_version": "bna-route-registry-v1",
-  "updated_at": "2026-10-24T21:19:29.168Z",
+  "updated_at": "2026-12-15T06:36:10.423989+00:00",
   "policy": {
     "public_route_rule": "Public routes must be anonymous-safe and must not expose private parent, student, provider, member, or Operations data.",
     "private_route_rule": "Private routes must reject logged-out and wrong-scope access.",
@@ -12,6 +12,22 @@
     ]
   },
   "routes": [
+    {
+      "route": "/operations/school/:schoolKey",
+      "surface": "operations_school_launch",
+      "access": "private",
+      "required_role": "active_platform_owner_or_scoped_school_staff",
+      "workspace_scope_required": true,
+      "public_allowed": false,
+      "expected_logged_out_behavior": "require Operations authentication",
+      "expected_logged_in_behavior": "Recheck current membership then redirect Toras Emes to its independently authenticated school service.",
+      "privacy_risk": "private_school_identity",
+      "security_expectation": "Allow the fixed registered school only. No query, identity, credential or referrer crosses origins.",
+      "related_goal_ids": [
+        "REQ-20261215-202",
+        "REQ-20261215-203"
+      ]
+    },
     {
       "route": "/api/bna/life-skills-app/native-prospects/send",
       "surface": "life_skills_native_prospect_whatsapp_bridge",

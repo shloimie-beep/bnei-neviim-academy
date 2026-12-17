@@ -1,0 +1,87 @@
+{
+  "baseline": "98d12941",
+  "candidate_revisions_reviewed": [
+    "d23cbc2f321b55ea073b0bb0ee5c887bf7be50a7",
+    "7d3778522f1d5614c9bc5a6b5442f5629fdfa879",
+    "9e7efb3179c63bbb52571a9fc811773a24bccb7a"
+  ],
+  "workspace_map": {
+    "bna_platform_context": "super_admin",
+    "existing_bna_school": "bna",
+    "new_school_project": "toras_emes (or unique preexisting canonical project with school slug)",
+    "school_service": "toras-emes",
+    "provider": "separate existing service_provider scopes"
+  },
+  "source": "Existing Operations shell and CRM are authoritative for BNA. School context leaves the generic BNA CRM and opens the private Academy. The Academy owns class, pupil, related family, activity, tasks and Back navigation.",
+  "quality_packet": "validated using scripts/validate-product-quality-packets.mjs",
+  "database": "Three scoped tests passed against disposable PostgreSQL including registration replay, inactive/expired membership, ambiguous identity, data guarding and fixed redirect.",
+  "regressions": "Nine existing entitlement and isolation tests passed.",
+  "shell": "Node parse and operations split-shell parity checks passed.",
+  "browser": {
+    "engine": "Installed Chrome via Playwright",
+    "data": "Synthetic directory and Operations API; both source revisions served using real Operations shell, scripts and styles. School destination replaced by same-origin test stub for Back. No runtime or dual-session evidence.",
+    "widths": [
+      390,
+      430,
+      768,
+      1024,
+      1440
+    ],
+    "verified": [
+      "Before and after School filter",
+      "Select Toras Emes",
+      "Fixed Operations launch path",
+      "Back to Operations"
+    ],
+    "captures": [
+      {
+        "file": "after-1024.png",
+        "sha256": "51af787c2c06aa6e8eab18e9f27021f03b6cdd40738879f80e4ddfe054b5b345"
+      },
+      {
+        "file": "after-1440.png",
+        "sha256": "fe2923d5cf8d8f4e5b1edac57486c57ec87da64815c4c295dcf428ef81d07c4f"
+      },
+      {
+        "file": "after-390.png",
+        "sha256": "9e5777a1b32f4ecfbc557a401db821699a0497a1c75ff3ed85a614c732104d6d"
+      },
+      {
+        "file": "after-430.png",
+        "sha256": "bef71ce5ba3355ab9f603ceacfd740105c6fc4e947f0335a1da6821cd8ad39da"
+      },
+      {
+        "file": "after-768.png",
+        "sha256": "d611d5a26fa8df08de311fe1055f63fa746c22d06db63d9d8f56928384c8f5e2"
+      },
+      {
+        "file": "before-1024.png",
+        "sha256": "afe69bfc45fa9180f1ce9eeb620f888ffe829de9ed3453abcbe9844ccd69f063"
+      },
+      {
+        "file": "before-1440.png",
+        "sha256": "de254e4f75c70b9031647dd94d20cb2c47e92e499cc886c59fcdc9d6dd505f8b"
+      },
+      {
+        "file": "before-390.png",
+        "sha256": "11a1ddf3df4013dd7720e16a014aff7a523a6d8b8e57b4a883dcb4dbc84bfe0f"
+      },
+      {
+        "file": "before-430.png",
+        "sha256": "aac3aca0b2792b67ae643ca594f3cec853d3f052def0901d08f8dbe12f7e3a65"
+      },
+      {
+        "file": "before-768.png",
+        "sha256": "82160c68bce5ff1f468dadcef635ed9c1dff8bf2e27bd89ec043aedccf23ca51"
+      }
+    ]
+  },
+  "production_verified": false,
+  "actual_server": {
+    "target": "Original server.js, isolated local process, empty disposable PostgreSQL, synthetic school and operator membership",
+    "schema_initialized": true,
+    "after_initialization": "GET /api/bna/workspace-directory returned 200 with one Toras Emes school. Authorized school launch returned 303 to the fixed Academy origin. Logged out returned 401, unknown school and unknown workspace each returned 404, and generic BNA CRM rejected the private school scope with 403.",
+    "stability_change": "Create projects and content jobs before dependent signup DDL and create required project columns before running the workspace backfill. This allows cold start in addition to already initialized deployments.",
+    "release_dependency": "The BNA_WEBSITE_ONLY_NO_DB_BOOT switch intentionally skips schema initialization. A deployment keeping that protection needs a separate scoped registration of the one school project and readback."
+  }
+}

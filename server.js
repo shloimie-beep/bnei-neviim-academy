@@ -11078,6 +11078,11 @@ app.use(express.json({
 }));
 app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 app.use(compression({ threshold: 1024 }));
+app.use('/api/bna', (req, res, next) => schoolWorkspace.protectSchoolData(req, res, next));
+app.get(['/operations.html', '/operations-bootstrap.html'], (req, res, next) => {
+  if (!schoolWorkspace.requestsSchoolWorkspace(req)) return next();
+  return res.set('Cache-Control', 'private, no-store').redirect(303, schoolWorkspace.SCHOOL_LAUNCH_PATH);
+});
 
 function sanitizePerformanceRoutePath(value = '') {
   const raw = String(value || '/').slice(0, 1200);
@@ -11452,7 +11457,29 @@ function setPublicStaticAssetCacheHeader(res, normalizedPath) {
   return false;
 }
 
-function sendOperationsShell(req, res) {
+async function sendOperationsShell(req, res) {
+  if (schoolWorkspace.requestsSchoolWorkspace(req)) {
+    res.set('Cache-Control', 'private, no-store');
+    return res.redirect(303, schoolWorkspace.SCHOOL_LAUNCH_PATH);
+  }
+  const requested = req.query.workspace || req.query.workspace_key;
+  const key = normalizeWorkspaceKey(requested);
+  // Core workspaces retain their existing navigation. Other explicit workspace links
+  // must resolve to a permitted directory entry before serving the Operations shell.
+  if (requested && key !== 'platform' && !workspaceProjectKey(key)) {
+    try {
+      const project = await getWorkspaceProjectByKey(key);
+      if (!project || project.status !== 'active') {
+        return res.status(404).set('Cache-Control', 'private, no-store').send('Workspace unavailable.');
+      }
+      const directory = await buildWorkspaceDirectoryForIdentity({ identity: req.opsIdentity, req });
+      if (!directory.categories.some(category => category.workspaces.some(item => item.key === key))) {
+        return res.status(404).set('Cache-Control', 'private, no-store').send('Workspace unavailable.');
+      }
+    } catch {
+      return res.status(503).set('Cache-Control', 'private, no-store').send('Workspace access could not be checked. Please try again.');
+    }
+  }
   setOperationsShellCacheHeader(res);
   res.sendFile(path.join(__dirname, 'public', 'operations-bootstrap.html'));
 }
@@ -13527,6 +13554,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_bna_automation_runs_run_key
   WHERE run_key IS NOT NULL AND trim(run_key) <> '';
 `;
 
+const schoolWorkspace = require('./src/lib/bna/school-workspace');
+
 const createWorkspaceAccountsSQL = `
 CREATE TABLE IF NOT EXISTS bna_people (
   id SERIAL PRIMARY KEY,
@@ -13567,6 +13596,7 @@ ALTER TABLE bna_projects
   ADD CONSTRAINT bna_projects_language_default_check
   CHECK (language_default IN ('en', 'he'));
 CREATE UNIQUE INDEX IF NOT EXISTS idx_bna_projects_slug_unique ON bna_projects(slug) WHERE slug IS NOT NULL;
+${schoolWorkspace.registerSchoolSQL}
 
 CREATE TABLE IF NOT EXISTS bna_workspace_memberships (
   id SERIAL PRIMARY KEY,
@@ -19962,14 +19992,10 @@ ALTER TABLE bna_google_connections ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 
 ALTER TABLE bna_google_connections ADD COLUMN IF NOT EXISTS metadata JSONB DEFAULT '{}';
 ALTER TABLE bna_google_connections ADD COLUMN IF NOT EXISTS connected_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
 ALTER TABLE bna_google_connections ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
-ALTER TABLE signups ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_parent_leads ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_contact_communications ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
-ALTER TABLE bna_students ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_payment_log ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_payment_intake ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
-ALTER TABLE bna_accountability_events ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
-ALTER TABLE bna_group_goals ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_content_jobs ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_class_sessions ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_content_bundles ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
@@ -20033,6 +20059,10 @@ ALTER TABLE signups ALTER COLUMN parent_email DROP NOT NULL;
 `;
 
 const createWorkspaceLinkedColumnsSQL = `
+ALTER TABLE bna_students ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
+ALTER TABLE signups ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
+ALTER TABLE bna_accountability_events ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
+ALTER TABLE bna_group_goals ADD COLUMN IF NOT EXISTS project_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_students ADD COLUMN IF NOT EXISTS person_id INTEGER REFERENCES bna_people(id) ON DELETE SET NULL;
 ALTER TABLE bna_students ADD COLUMN IF NOT EXISTS workspace_id INTEGER REFERENCES bna_projects(id) ON DELETE SET NULL;
 ALTER TABLE bna_students ADD COLUMN IF NOT EXISTS household_id INTEGER REFERENCES bna_households(id) ON DELETE SET NULL;
@@ -35221,9 +35251,10 @@ async function initDb() {
     return;
   }
   try {
+    await pool.query(createProjectsSQL);
+    await pool.query(createContentJobsSQL);
     await pool.query(createSignupsTableSQL);
     await pool.query(createSignupAgreementSignaturesSQL);
-    await pool.query(createProjectsSQL);
     await pool.query(createTasksTableSQL);
     await pool.query(createProjectMembersSQL);
     await pool.query(createAutomationCenterSQL);
@@ -35294,7 +35325,6 @@ async function initDb() {
     await pool.query(createDeviceAccessRulesSQL);
     await pool.query(createDeviceAccessSessionsSQL);
     await pool.query(createGroupGoalsSQL);
-    await pool.query(createContentJobsSQL);
     await pool.query(createGroupGoalEntriesSQL);
     await pool.query(createProjectMeetingsSQL);
     await pool.query(createClassSessionsSQL);
@@ -41487,14 +41517,21 @@ async function buildWorkspaceDirectoryForIdentity({ identity = null, req = null,
     if (projectKey) membershipByWorkspace.set(projectKey, membership);
   });
 
+  const registeredSchool = await schoolWorkspace.getSchoolRegistration(db, identity);
   const itemsByKey = new Map();
   const reviewItems = [];
   const addRecord = (record, source) => {
-    const key = workspaceDirectoryRecordKey(record);
+    let key = workspaceDirectoryRecordKey(record);
     if (!key) return;
+    const isSchool = key === schoolWorkspace.SCHOOL_KEY || schoolWorkspace.isTorasWorkspace(record.slug) || (registeredSchool && record.id === registeredSchool.id);
+    if (isSchool) {
+      if (source !== 'bna_projects' || !registeredSchool || registeredSchool.id !== record.id) return;
+      key = schoolWorkspace.SCHOOL_KEY;
+      record = { ...record, workspace_key: key };
+    }
     if (key === 'super_admin') return;
     if (!allScope && key !== activeKey) return;
-    if (!shouldShowWorkspaceDirectoryRecord(record, { allScope, membershipByWorkspace, source })) return;
+    if (!isSchool && !shouldShowWorkspaceDirectoryRecord(record, { allScope, membershipByWorkspace, source })) return;
     const item = workspaceDirectoryItemFromRecord(record, { identity, activeKey, membershipByWorkspace, source });
     if (!item) {
       if (allScope) {
@@ -41508,6 +41545,7 @@ async function buildWorkspaceDirectoryForIdentity({ identity = null, req = null,
       }
       return;
     }
+    if (isSchool) item.target = { workspace: schoolWorkspace.SCHOOL_KEY, path: schoolWorkspace.SCHOOL_LAUNCH_PATH };
     const existing = itemsByKey.get(item.key) || null;
     const mergedSource = existing?.source && existing.source !== item.source ? `${existing.source},${item.source}` : (item.source || existing?.source);
     itemsByKey.set(item.key, existing
@@ -41624,7 +41662,13 @@ async function buildBnaIdentityPayload({ identity = null, req = null, actor = 'a
     ? workspaceKeyForProject(identity.scope.projectKey)
     : '';
   const activeKey = scopedWorkspace || requested || (memberships[0]?.project_key ? workspaceKeyForProject(memberships[0].project_key) : DEFAULT_PROJECT_KEY);
-  const activeWorkspace = await getWorkspaceProjectByKey(activeKey, db)
+  const selectedProject = await getWorkspaceProjectByKey(activeKey, db);
+  if (!selectedProject && activeKey !== 'platform' && !workspaceProjectKey(activeKey)) {
+    const error = new Error('Workspace unavailable.');
+    error.statusCode = 404;
+    throw error;
+  }
+  const activeWorkspace = selectedProject
     || await getProjectByKey(DEFAULT_PROJECT_KEY, db).catch(() => null)
     || fallbackWorkspaceProjectRow(activeKey);
   const role = identity?.role || (memberships.find((item) => item.project_key === activeWorkspace?.project_key)?.role) || actor;
@@ -62005,7 +62049,7 @@ app.get('/api/bna/group-goals', requireAdmin, async (req, res) => {
     );
     res.json({ goals: result.rows });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(err.statusCode || 500).json({ error: err.message });
   }
 });
 
@@ -73798,6 +73842,13 @@ app.post('/api/bna/session/workspace', requireAdmin, async (req, res) => {
   try {
     const key = normalizeWorkspaceKey(req.body?.workspace_key || req.body?.workspace || req.body?.key);
     if (!key) return res.status(400).json({ error: 'workspace_key is required' });
+    if (key === schoolWorkspace.SCHOOL_KEY) {
+      res.set('Cache-Control', 'private, no-store');
+      if (!await schoolWorkspace.getSchoolRegistration(pool, req.opsIdentity)) {
+        return res.status(403).json({ error: 'Your current account cannot open this school workspace.' });
+      }
+      return res.json({ success: true, workspace_key: key, launch_path: schoolWorkspace.SCHOOL_LAUNCH_PATH });
+    }
     assertWorkspaceAccess(req, key);
     const workspace = await getWorkspaceProjectByKey(key);
     if (!workspace) return res.status(404).json({ error: 'Workspace was not found' });
@@ -94660,6 +94711,7 @@ app.post('/api/bna/migrate-db', requireAdmin, async (req, res) => {
   try {
     await pool.query(MIGRATION_SQL);
     await pool.query(createProjectsSQL);
+    await pool.query(createContentJobsSQL);
     await pool.query(createProjectMembersSQL);
     await pool.query(createWorkspacePlatformSQL);
     await pool.query(createWorkspaceAccountsSQL);
@@ -94685,7 +94737,6 @@ app.post('/api/bna/migrate-db', requireAdmin, async (req, res) => {
     await pool.query(createSupportTicketsSQL);
     await pool.query(createTicketCompatibilityViewsSQL);
     await pool.query(createAssistantSQL);
-    await pool.query(createContentJobsSQL);
     await pool.query(createProjectMeetingsSQL);
     await pool.query(createClassSessionsSQL);
     await pool.query(createOneTimeQuestionReviewsSQL);
@@ -95009,6 +95060,7 @@ app.get('/agent-review/session', async (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'agent-review-session.html'));
 });
 
+app.get('/operations/school/:schoolKey', requireAdmin, (req, res) => schoolWorkspace.schoolLaunch(req, res, pool));
 app.get(['/operations', '/operations/agents/runs/:runKey'], requireAdmin, sendOperationsShell);
 
 // Telegram webhook handler

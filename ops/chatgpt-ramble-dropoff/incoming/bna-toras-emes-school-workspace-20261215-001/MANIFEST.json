@@ -29,8 +29,8 @@
     {
       "path": "status.json",
       "purpose": "Packet metadata and evidence",
-      "sha256": "d7d3f3a666be5a15d5e77782c4964a141c18b7191455acc5fb00d5280ff033dd",
-      "bytes": 1607
+      "sha256": "78f85c9e311daef7a386cd6567af77242c91fb402e6da78745391d797364e97f",
+      "bytes": 1635
     },
     {
       "path": "PATCHES.md",
